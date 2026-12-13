@@ -72,8 +72,10 @@ function deserialiseRoute(id: string, data: Record<string, unknown>): RouteDoc {
     body: typeof data.body === 'string' ? data.body : '',
     excerpt: typeof data.excerpt === 'string' ? data.excerpt : '',
     featuredImage: typeof data.featuredImage === 'string' ? data.featuredImage : '',
+    featuredImageDark: typeof data.featuredImageDark === 'string' ? data.featuredImageDark : '',
     featuredImageAlt: typeof data.featuredImageAlt === 'string' ? data.featuredImageAlt : '',
     status: data.status === 'published' ? 'published' : 'draft',
+    order: typeof data.order === 'number' && Number.isFinite(data.order) ? data.order : null,
     createdAt: toIsoString(data.createdAt),
     updatedAt: toIsoString(data.updatedAt),
     extraFields,
@@ -87,7 +89,19 @@ export async function listRoutes(options?: { status?: RouteStatus }): Promise<Ro
     : await col.get();
 
   const routes = snapshot.docs.map((doc) => deserialiseRoute(doc.id, doc.data()));
-  routes.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  routes.sort((a, b) => {
+    const aHasOrder = typeof a.order === 'number';
+    const bHasOrder = typeof b.order === 'number';
+    if (aHasOrder && bHasOrder) {
+      if (a.order !== b.order) {
+        return (a.order as number) - (b.order as number);
+      }
+      return b.updatedAt.localeCompare(a.updatedAt);
+    }
+    if (aHasOrder) return -1;
+    if (bHasOrder) return 1;
+    return b.updatedAt.localeCompare(a.updatedAt);
+  });
   return routes;
 }
 
@@ -176,6 +190,8 @@ export async function saveRoute(input: RouteInput, existingId?: string): Promise
 
   const extra = sanitiseExtraFields(input.extraFields);
 
+  const order = typeof input.order === 'number' && Number.isFinite(input.order) ? input.order : null;
+
   const payload: Record<string, unknown> = {
     ...extra,
     slug,
@@ -183,8 +199,11 @@ export async function saveRoute(input: RouteInput, existingId?: string): Promise
     body: typeof input.body === 'string' ? input.body : '',
     excerpt: typeof input.excerpt === 'string' ? input.excerpt : '',
     featuredImage: typeof input.featuredImage === 'string' ? input.featuredImage.trim() : '',
+    featuredImageDark:
+      typeof input.featuredImageDark === 'string' ? input.featuredImageDark.trim() : '',
     featuredImageAlt: typeof input.featuredImageAlt === 'string' ? input.featuredImageAlt.trim() : '',
     status: input.status === 'published' ? 'published' : 'draft',
+    ...(order !== null ? { order } : {}),
     createdAt: existingCreatedAt,
     updatedAt: now,
   };
@@ -212,6 +231,7 @@ export async function deleteRoute(id: string): Promise<RouteDoc | null> {
     deleteImagesForRoute({
       slug: existing.slug,
       featuredImage: existing.featuredImage,
+      featuredImageDark: existing.featuredImageDark,
       extraFields: existing.extraFields,
     }),
     adminDb.collection(ROUTES_COLLECTION).doc(id).delete(),

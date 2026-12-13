@@ -4,7 +4,7 @@ import { BrandMark } from './BrandMark';
 
 export function SiteFooter({ config }: { config: ThemeSiteConfig }) {
   const homeHref = config.homeHref ?? '/';
-  const brandLogo = config.brandLogo ?? <BrandMark size={30} />;
+  const brandLogo = config.footerBrandLogo ?? config.brandLogo ?? <BrandMark size={30} />;
 
   return (
     <footer className="mpw-site-footer" role="contentinfo">

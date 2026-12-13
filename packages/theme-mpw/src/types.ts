@@ -21,6 +21,7 @@ export interface ThemeSiteConfig {
   siteName: string;
   homeHref?: string;
   brandLogo?: ReactNode;
+  footerBrandLogo?: ReactNode;
   navItems: NavItem[];
   cta?: {
     label: string;
@@ -30,7 +31,7 @@ export interface ThemeSiteConfig {
   footerColumns: FooterColumn[];
   footerTagline?: string;
   conformanceHref?: string;
-  conformanceLabel?: string;
+  conformanceLabel?: ReactNode;
 }
 
 export interface ThemeShellProps {
@@ -45,6 +46,7 @@ export interface ButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   variant?: 'primary' | 'outline-dark' | 'outline-light' | 'ghost';
+  disabled?: boolean;
   className?: string;
   ariaLabel?: string;
 }
@@ -138,6 +140,7 @@ export interface ArticleLayoutProps {
     src: string;
     alt: string;
   };
+  featuredMedia?: ReactNode;
   children?: ReactNode;
   fields?: ArticleField[];
   backLink?: { label: string; href: string };

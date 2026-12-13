@@ -1,0 +1,344 @@
+/* Techstack Dark Blue Theme (anchored to header primary blue #3858e9) */
+:root,
+html {
+  color-scheme: dark;
+}
+
+body,
+.mpw-shell {
+  background-color: var(--mpw-color-blueberry-1);
+  color: var(--mpw-color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mpw-color-white);
+  outline-offset: 2px;
+}
+
+.mpw-skip-link {
+  background: var(--mpw-color-white);
+  color: var(--mpw-color-blueberry-1);
+}
+
+/* Application Header: primary colour background */
+.mpw-site-header {
+  background-color: var(--mpw-color-blueberry-1);
+  color: var(--mpw-color-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mpw-site-header .mpw-brand-link,
+.mpw-site-header .mpw-brand-link:hover {
+  color: var(--mpw-color-white);
+}
+
+.mpw-site-header .mpw-nav-link {
+  color: var(--mpw-color-white);
+}
+
+.mpw-site-header .mpw-nav-link:hover,
+.mpw-site-header .mpw-nav-link[aria-current="page"] {
+  color: var(--mpw-color-white);
+  background-color: var(--mpw-color-deep-blueberry);
+}
+
+.mpw-site-header .mpw-nav-search {
+  color: var(--mpw-color-white);
+}
+
+.mpw-site-header .mpw-nav-search:hover {
+  color: var(--mpw-color-white);
+  background-color: var(--mpw-color-deep-blueberry);
+}
+
+.mpw-site-header .mpw-nav-cta {
+  background-color: var(--mpw-color-white);
+  color: var(--mpw-color-blueberry-1);
+}
+
+.mpw-site-header .mpw-nav-cta:hover {
+  background-color: var(--mpw-color-blueberry-4);
+  color: var(--mpw-color-dark-blueberry);
+}
+
+.mpw-site-header .mpw-mobile-menu-toggle {
+  color: var(--mpw-color-white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.mpw-site-header .mpw-mobile-menu-toggle:hover {
+  color: var(--mpw-color-white);
+  background-color: var(--mpw-color-deep-blueberry);
+}
+
+.mpw-site-header :focus-visible {
+  outline-color: var(--mpw-color-white);
+}
+
+.mpw-mobile-nav-drawer {
+  background-color: var(--mpw-color-deep-blueberry);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mpw-mobile-nav-link {
+  color: var(--mpw-color-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mpw-mobile-nav-link:hover,
+.mpw-mobile-nav-link[aria-current="page"] {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-mobile-nav-cta {
+  background-color: var(--mpw-color-white);
+  color: var(--mpw-color-blueberry-1);
+}
+
+.mpw-mobile-nav-cta:hover {
+  background-color: var(--mpw-color-blueberry-4);
+  color: var(--mpw-color-dark-blueberry);
+}
+
+/* Hero */
+.mpw-hero {
+  background-color: var(--mpw-color-blueberry-1);
+  color: var(--mpw-color-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mpw-hero-title {
+  color: var(--mpw-color-white);
+}
+
+.mpw-hero-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mpw-hero-link {
+  color: var(--mpw-color-white);
+}
+
+.mpw-hero-link:hover {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-hero-showcase {
+  background-color: var(--mpw-color-deep-blueberry);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Sections */
+.mpw-section {
+  background-color: var(--mpw-color-blueberry-1);
+  color: var(--mpw-color-white);
+}
+
+.mpw-section--light {
+  background-color: var(--mpw-color-deep-blueberry);
+  color: var(--mpw-color-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mpw-section-eyebrow {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-section-title {
+  color: var(--mpw-color-white);
+}
+
+.mpw-section-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Feature Pillars */
+.mpw-pillar-title {
+  color: var(--mpw-color-white);
+}
+
+.mpw-pillar-copy {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Grids & Cards */
+@media (max-width: 960px) {
+  .mpw-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mpw-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mpw-card {
+  background-color: var(--mpw-color-deep-blueberry);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mpw-card:hover,
+.mpw-card:focus-within {
+  border-color: var(--mpw-color-white);
+}
+
+.mpw-card-media {
+  border-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--mpw-color-blueberry-1);
+}
+
+.mpw-card-meta {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-card-title a {
+  color: var(--mpw-color-white);
+}
+
+.mpw-card:hover .mpw-card-title a,
+.mpw-card-title a:hover {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-card-excerpt {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.mpw-card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-card-arrow {
+  color: var(--mpw-color-white);
+}
+
+/* Badges */
+.mpw-badge {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--mpw-color-white);
+}
+
+.mpw-badge--emerald {
+  background-color: rgba(0, 163, 42, 0.28);
+  color: #a7f3d0;
+}
+
+.mpw-badge--neutral {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--mpw-color-blueberry-4);
+}
+
+/* Buttons */
+.mpw-btn--primary {
+  background-color: var(--mpw-color-white);
+  color: var(--mpw-color-blueberry-1);
+}
+
+.mpw-btn--primary:hover,
+.mpw-btn--primary:focus-visible {
+  background-color: var(--mpw-color-blueberry-4);
+  color: var(--mpw-color-dark-blueberry);
+}
+
+.mpw-btn--outline-dark {
+  background-color: transparent;
+  color: var(--mpw-color-white);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.mpw-btn--outline-dark:hover,
+.mpw-btn--outline-dark:focus-visible {
+  background-color: var(--mpw-color-white);
+  color: var(--mpw-color-blueberry-1);
+  border-color: var(--mpw-color-white);
+}
+
+.mpw-btn--ghost {
+  color: var(--mpw-color-white);
+}
+
+.mpw-btn--ghost:hover {
+  color: var(--mpw-color-blueberry-3);
+}
+
+/* CTA Band */
+.mpw-cta-band {
+  background-color: var(--mpw-color-blueberry-1);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mpw-cta-giant {
+  color: var(--mpw-color-white);
+}
+
+.mpw-cta-giant:hover {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-cta-sub {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Breadcrumbs & Article Layout */
+.mpw-breadcrumbs {
+  background-color: var(--mpw-color-deep-blueberry);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-breadcrumbs-sep {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-breadcrumbs-link {
+  color: var(--mpw-color-blueberry-4);
+}
+
+.mpw-breadcrumbs-link:hover {
+  color: var(--mpw-color-white);
+}
+
+.mpw-breadcrumbs-current {
+  color: var(--mpw-color-white);
+}
+
+.mpw-article-header {
+  background-color: var(--mpw-color-deep-blueberry);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.mpw-article-meta-row,
+.mpw-article-fields-title,
+.mpw-article-fields-list dt {
+  color: var(--mpw-color-blueberry-3);
+}
+
+.mpw-article-title,
+.mpw-prose,
+.mpw-article-fields-list dd {
+  color: var(--mpw-color-white);
+}
+
+.mpw-article-excerpt {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.mpw-article-fields {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Footer */
+.mpw-site-footer {
+  background-color: var(--mpw-color-dark-blueberry);
+  color: rgba(255, 255, 255, 0.86);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+html.is-navigating,
+html.is-navigating * {
+  cursor: wait !important;
+}
