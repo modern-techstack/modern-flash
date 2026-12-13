@@ -7,6 +7,9 @@ import bottleRocketzImg from './assets/products/bottle-rocketz-cola-bottle-thc-g
 import cherryPieImg from './assets/products/budbuddies-cherry-pie-flower-main.webp';
 import liquidHighImg from './assets/products/D629912.webp';
 
+const imgSrc = (asset: string | { src: string }): string =>
+  typeof asset === 'string' ? asset : asset.src;
+
 export interface BudBuddiesProductCard extends InfoDiceCardItem {
   ctaUrl: string;
   ctaLabel: string;
@@ -21,7 +24,7 @@ export const BUDBUDDIES_PRODUCTS: readonly BudBuddiesProductCard[] = [
     product: 'BudBuddies',
     subheader: 'Ultra Smooth Pulls (Mellow High)',
     body: 'Fruit-first vape with ultra-smooth pulls for long, easy nights in.',
-    image: fullSpectrumCloudsImg,
+    image: imgSrc(fullSpectrumCloudsImg),
     bgHex: '#2D1936',
     ctaUrl: 'https://budbuddies.cc/product/fullspectrum-clouds/bud/listingslab/',
     ctaLabel: 'Buy now',
@@ -34,7 +37,7 @@ export const BUDBUDDIES_PRODUCTS: readonly BudBuddiesProductCard[] = [
     product: 'BudBuddies',
     subheader: '10ml · 1000mg Full-Spectrum RSO',
     body: 'Full-spectrum RSO spray · ~70 sprays · ~15mg per spray · zero faff dosing.',
-    image: nebulaMistImg,
+    image: imgSrc(nebulaMistImg),
     bgHex: '#2D1936',
     ctaUrl: 'https://budbuddies.cc/product/nebula-mist/bud/listingslab/',
     ctaLabel: 'Buy now',
@@ -47,7 +50,7 @@ export const BUDBUDDIES_PRODUCTS: readonly BudBuddiesProductCard[] = [
     product: 'BudBuddies',
     subheader: "UK's 2nd Favourite",
     body: "UK's 2nd Favourite. Sweet, fruity and potent premium strain.",
-    image: gelatoImg,
+    image: imgSrc(gelatoImg),
     bgHex: '#2D1936',
     ctaUrl: 'https://budbuddies.cc/product/gelato-2/bud/listingslab/',
     ctaLabel: 'Buy now',
@@ -60,7 +63,7 @@ export const BUDBUDDIES_PRODUCTS: readonly BudBuddiesProductCard[] = [
     product: 'BudBuddies',
     subheader: '5 x 90mg · 450mg Total',
     body: 'Classic cherry-cola bottle sweets with a heavier BudBuddies dose, 5 glossy gummies, 90mg each, 450mg total.',
-    image: bottleRocketzImg,
+    image: imgSrc(bottleRocketzImg),
     bgHex: '#2D1936',
     ctaUrl: 'https://budbuddies.cc/product/bottle-rocketz/bud/listingslab/',
     ctaLabel: 'Buy now',
@@ -73,7 +76,7 @@ export const BUDBUDDIES_PRODUCTS: readonly BudBuddiesProductCard[] = [
     product: 'BudBuddies',
     subheader: 'Granddaddy Purple x F1 Durban',
     body: 'A California heritage hybrid with Granddaddy Purple x F1 Durban roots, known for sweet-sour cherry aromatics, dark berry depth, warm pastry notes and a distinctive earthy-spiced finish.',
-    image: cherryPieImg,
+    image: imgSrc(cherryPieImg),
     bgHex: '#2D1936',
     ctaUrl: 'https://budbuddies.cc/product/cherry-pie/bud/listingslab/',
     ctaLabel: 'Buy now',
@@ -86,7 +89,7 @@ export const BUDBUDDIES_PRODUCTS: readonly BudBuddiesProductCard[] = [
     product: 'BudBuddies',
     subheader: 'RSO Oil 900mg (1ml)',
     body: 'RSO Oil 900mg (1ml). Big calm in tiny drops.',
-    image: liquidHighImg,
+    image: imgSrc(liquidHighImg),
     bgHex: '#2D1936',
     ctaUrl: 'https://budbuddies.cc/product/liquid-high/bud/listingslab/',
     ctaLabel: 'Buy now',

@@ -79,37 +79,162 @@ const SpriteMC = lazy(() =>
 );
 
 function PingpongStage() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const ballRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const stage = stageRef.current;
     const el = ballRef.current;
-    if (!el) return;
+    if (!stage || !el) return;
 
-    const tl = gsap.timeline({ repeat: -1 });
-    tl.to(el, {
-      y: 110,
-      duration: 0.55,
-      ease: 'power2.in',
-    })
+    const stageWidth = stage.getBoundingClientRect().width || stage.clientWidth || 600;
+    const stageHeight = stage.getBoundingClientRect().height || stage.clientHeight || 400;
+    const ball = el.firstElementChild as HTMLElement | null;
+    const ballSize = 56;
+    const startX = -stageWidth / 2 - ballSize / 2 - 12;
+    const endX = stageWidth / 2 - ballSize / 2;
+    const startY = -stageHeight / 2 - ballSize / 2 - 8;
+    const floor = stageHeight / 2 - ballSize / 2;
+    const bounceHeight = Math.max(0, stageHeight - ballSize);
+    const totalDuration = 3.6;
+
+    gsap.set(el, {
+      x: startX,
+      y: startY,
+      scaleX: 0.96,
+      scaleY: 1.04,
+      transformOrigin: '50% 100%',
+    });
+
+    if (ball) {
+      gsap.set(ball, {
+        rotation: 0,
+        transformOrigin: '50% 50%',
+      });
+    }
+
+    const tl = gsap.timeline({ repeat: 0 });
+    const moveTl = gsap.timeline();
+    moveTl.fromTo(
+      el,
+      { x: startX },
+      {
+        x: endX,
+        duration: totalDuration,
+        ease: 'power2.out',
+      },
+    );
+
+    const bounceTl = gsap.timeline();
+    bounceTl
+      .fromTo(
+        el,
+        { y: startY, scaleX: 0.96, scaleY: 1.04 },
+        {
+          y: floor,
+          scaleX: 0.96,
+          scaleY: 1.04,
+          duration: 0.7,
+          ease: 'power2.in',
+        },
+      )
       .to(el, {
-        scaleX: 1.4,
-        scaleY: 0.6,
-        duration: 0.08,
+        scaleX: 1.28,
+        scaleY: 0.72,
+        duration: 0.04,
         ease: 'power1.out',
       })
       .to(el, {
-        scaleX: 0.9,
-        scaleY: 1.15,
-        y: -110,
-        duration: 0.55,
+        scaleX: 0.95,
+        scaleY: 1.05,
+        y: floor - bounceHeight * 0.48,
+        duration: 0.36,
         ease: 'power2.out',
       })
       .to(el, {
-        scaleX: 1.25,
-        scaleY: 0.75,
-        duration: 0.08,
+        scaleX: 0.98,
+        scaleY: 1.02,
+        y: floor,
+        duration: 0.34,
+        ease: 'power2.in',
+      })
+      .to(el, {
+        scaleX: 1.16,
+        scaleY: 0.84,
+        duration: 0.035,
         ease: 'power1.out',
+      })
+      .to(el, {
+        scaleX: 0.98,
+        scaleY: 1.02,
+        y: floor - bounceHeight * 0.22,
+        duration: 0.25,
+        ease: 'power2.out',
+      })
+      .to(el, {
+        scaleX: 1,
+        scaleY: 1,
+        y: floor,
+        duration: 0.23,
+        ease: 'power2.in',
+      })
+      .to(el, {
+        scaleX: 1.08,
+        scaleY: 0.92,
+        duration: 0.03,
+        ease: 'power1.out',
+      })
+      .to(el, {
+        scaleX: 1,
+        scaleY: 1,
+        y: floor - bounceHeight * 0.09,
+        duration: 0.17,
+        ease: 'power2.out',
+      })
+      .to(el, {
+        scaleX: 1,
+        scaleY: 1,
+        y: floor,
+        duration: 0.16,
+        ease: 'power2.in',
+      })
+      .to(el, {
+        scaleX: 1.03,
+        scaleY: 0.97,
+        duration: 0.025,
+        ease: 'power1.out',
+      })
+      .to(el, {
+        scaleX: 1,
+        scaleY: 1,
+        y: floor - bounceHeight * 0.025,
+        duration: 0.1,
+        ease: 'power2.out',
+      })
+      .to(el, {
+        scaleX: 1,
+        scaleY: 1,
+        y: floor,
+        duration: 0.09,
+        ease: 'power2.in',
       });
+
+    tl.add(moveTl, 0);
+    tl.add(bounceTl, 0);
+
+    if (ball) {
+      const spinTl = gsap.timeline();
+      spinTl.fromTo(
+        ball,
+        { rotation: 0 },
+        {
+          rotation: 540,
+          duration: totalDuration,
+          ease: 'power2.out',
+        },
+      );
+      tl.add(spinTl, 0);
+    }
 
     return () => {
       tl.kill();
@@ -118,6 +243,7 @@ function PingpongStage() {
 
   return (
     <div
+      ref={stageRef}
       style={{
         position: 'relative',
         width: '100%',
@@ -125,10 +251,15 @@ function PingpongStage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
       }}
     >
       <div ref={ballRef} style={{ position: 'relative', width: 56, height: 56 }}>
-        <Pingpongball color="#F59E0B" size={56} style={{ filter: 'drop-shadow(0 0 16px rgba(245, 158, 11, 0.75))' }} />
+        <Pingpongball
+          color="#F59E0B"
+          size={56}
+          style={{ position: 'relative', left: 0, top: 0, filter: 'drop-shadow(0 0 16px rgba(245, 158, 11, 0.75))' }}
+        />
       </div>
     </div>
   );

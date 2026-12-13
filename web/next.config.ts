@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   transpilePackages: ['@modern-techstack/theme-mpw'],
+  experimental: {
+    externalDir: true,
+  },
   reactStrictMode: true,
   devIndicators: false,
   images: {

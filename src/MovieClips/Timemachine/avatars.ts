@@ -9,7 +9,8 @@ export const AVATAR_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'] as
 /**
  * Simon Little easter-egg avatar asset.
  */
-export const SIMON_AVATAR: string = simonLittleAvatar;
+export const SIMON_AVATAR: string =
+  typeof simonLittleAvatar === 'string' ? simonLittleAvatar : (simonLittleAvatar as { src: string }).src;
 
 /**
  * Available avatar asset URLs for Timemachine.

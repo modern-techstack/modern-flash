@@ -24,7 +24,7 @@ export function Hero({
             {(primaryAction || secondaryAction) && (
               <div className="mpw-hero-actions">
                 {primaryAction && (
-                  <Button href={primaryAction.href} variant="primary">
+                  <Button href={primaryAction.href} target={primaryAction.target} rel={primaryAction.rel} variant="primary">
                     {primaryAction.label}
                   </Button>
                 )}

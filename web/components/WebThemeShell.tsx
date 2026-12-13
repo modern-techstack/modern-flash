@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { ThemeShell } from '@modern-techstack/theme-mpw';
 import { NavigationCursor } from '@/components/NavigationCursor';
 import { siteConfig } from '@/lib/theme-config';
@@ -12,6 +13,7 @@ const localEcosystemLinks = [
 ];
 
 export function WebThemeShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [isLocal, setIsLocal] = useState(false);
 
   useEffect(() => {
@@ -33,6 +35,10 @@ export function WebThemeShell({ children }: { children: ReactNode }) {
       ),
     };
   }, [isLocal]);
+
+  if (pathname?.startsWith('/studio')) {
+    return <>{children}</>;
+  }
 
   return (
     <>

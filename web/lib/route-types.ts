@@ -6,6 +6,7 @@ export interface RouteDoc {
   id: string;
   slug: string;
   title: string;
+  category: string;
   body: string;
   excerpt: string;
   featuredImage: string;
@@ -21,6 +22,7 @@ export interface RouteDoc {
 export interface RouteInput {
   slug: string;
   title: string;
+  category?: string;
   body?: string;
   excerpt?: string;
   featuredImage?: string;
@@ -57,6 +59,7 @@ export const RESERVED_ROUTE_FIELDS = new Set([
   'id',
   'slug',
   'title',
+  'category',
   'body',
   'excerpt',
   'featuredImage',
