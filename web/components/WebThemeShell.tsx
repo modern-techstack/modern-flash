@@ -1,56 +1,45 @@
 'use client';
 
-import {
-  Suspense,
-  createContext,
-  useContext,
-  useMemo,
-  useState,
-  type Dispatch,
-  type ReactNode,
-  type SetStateAction,
-} from 'react';
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ThemeShell } from '@modern-techstack/theme-mpw';
-import { useAuth } from '@/components/AuthProvider';
 import { NavigationCursor } from '@/components/NavigationCursor';
 import { siteConfig } from '@/lib/theme-config';
 
-const EditRouteContext = createContext<Dispatch<SetStateAction<string | null>> | null>(null);
+const localEcosystemLinks = [
+  { label: 'Modern WordPress', href: 'http://localhost:8080/' },
+  { label: 'Modern Publishing', href: 'http://localhost:8083/' },
+  { label: 'Modern Techstack', href: 'http://localhost:3840/' },
+];
 
-/**
- * Provides the ThemeShell with a dynamic header CTA that replaces the right-hand
- * Admin button with an Edit button when an authenticated admin views a route.
- */
 export function WebThemeShell({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth();
-  const [editRouteId, setEditRouteId] = useState<string | null>(null);
+  const [isLocal, setIsLocal] = useState(false);
+
+  useEffect(() => {
+    const { hostname } = window.location;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      setIsLocal(true);
+    }
+  }, []);
 
   const config = useMemo(() => {
-    if (!loading && user && editRouteId) {
-      return {
-        ...siteConfig,
-        cta: {
-          label: 'Edit',
-          href: `/admin?id=${encodeURIComponent(editRouteId)}`,
-        },
-      };
+    if (!isLocal) {
+      return siteConfig;
     }
-    return siteConfig;
-  }, [editRouteId, loading, user]);
+
+    return {
+      ...siteConfig,
+      footerColumns: siteConfig.footerColumns.map((col) =>
+        col.heading === 'Ecosystem' ? { ...col, links: localEcosystemLinks } : col,
+      ),
+    };
+  }, [isLocal]);
 
   return (
-    <EditRouteContext.Provider value={setEditRouteId}>
+    <>
       <Suspense fallback={null}>
         <NavigationCursor />
       </Suspense>
       <ThemeShell config={config}>{children}</ThemeShell>
-    </EditRouteContext.Provider>
+    </>
   );
-}
-
-/**
- * Returns the setter used by route pages to register their route ID for the header Edit button.
- */
-export function useSetEditRouteId() {
-  return useContext(EditRouteContext);
 }

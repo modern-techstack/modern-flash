@@ -7,6 +7,7 @@ export function Button({
   onClick,
   type = 'button',
   variant = 'primary',
+  disabled = false,
   className,
   ariaLabel,
 }: ButtonProps) {
@@ -21,7 +22,7 @@ export function Button({
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes} aria-label={ariaLabel}>
+    <button type={type} onClick={onClick} disabled={disabled} className={classes} aria-label={ariaLabel}>
       {children}
     </button>
   );

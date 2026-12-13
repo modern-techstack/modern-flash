@@ -8,6 +8,7 @@ import {
   Hero,
   SectionBand,
 } from '@modern-techstack/theme-mpw';
+import { resolveRouteFeaturedImage } from '@/lib/route-types';
 import { listRoutes } from '@/lib/routes';
 
 function isRenderableImageSrc(src: string): boolean {
@@ -36,23 +37,26 @@ export default async function HomePage() {
         lead="Infinite-scale SVG MovieClips, deterministic timelines, and self-contained <flash-player> movies."
       >
         {publishedRoutes.length === 0 ? (
-          <p style={{ margin: 0, color: 'var(--mpw-color-charcoal-3)' }}>
-            No published routes yet. Create one in the Route CMS.
+          <p style={{ margin: 0, color: 'rgba(255, 255, 255, 0.86)' }}>
+            No published routes yet.
           </p>
         ) : (
           <CardGrid columns={3}>
-            {publishedRoutes.map((route) => (
-              <Card
-                key={route.id}
-                title={route.title}
-                href={`/${route.slug}`}
-                excerpt={route.excerpt || undefined}
-                badge="Route"
-                imageSrc={isRenderableImageSrc(route.featuredImage) ? route.featuredImage : undefined}
-                imageAlt={route.featuredImageAlt || route.title}
-                footerLabel={`/${route.slug}`}
-              />
-            ))}
+            {publishedRoutes.map((route) => {
+              const cardImageSrc = resolveRouteFeaturedImage(route, 'dark');
+              return (
+                <Card
+                  key={route.id}
+                  title={route.title}
+                  href={`/${route.slug}`}
+                  excerpt={route.excerpt || undefined}
+                  badge="Route"
+                  imageSrc={isRenderableImageSrc(cardImageSrc) ? cardImageSrc : undefined}
+                  imageAlt={route.featuredImageAlt || route.title}
+                  footerLabel={`/${route.slug}`}
+                />
+              );
+            })}
           </CardGrid>
         )}
       </SectionBand>
@@ -102,11 +106,11 @@ export default async function HomePage() {
             <div style={{ flex: '1 1 220px', minWidth: 0 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <Badge variant="emerald">Code is Free</Badge>
-                <span style={{ fontFamily: 'var(--mpw-font-mono)', fontSize: '0.75rem', color: 'var(--mpw-color-charcoal-4)' }}>
+                <span style={{ fontFamily: 'var(--mpw-font-mono)', fontSize: '0.75rem', color: 'var(--mpw-color-blueberry-3)' }}>
                   modern-techstack/modern-flash
                 </span>
               </div>
-              <p style={{ margin: '0 0 1rem', fontSize: '0.9375rem', color: 'var(--mpw-color-charcoal-3)' }}>
+              <p style={{ margin: '0 0 1rem', fontSize: '0.9375rem', color: 'rgba(255, 255, 255, 0.86)' }}>
                 Clone the full repository for free, or pick up the book for £25 and put 25 years of experience to work straight away.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -144,7 +148,7 @@ export default async function HomePage() {
       </SectionBand>
 
       <CtaBand
-        title="Follow the instructions"
+        title="Follow the white rabbit"
         href="https://modern-publishing.pro/books/modern-flash/"
         subtitle="Code is free on GitHub. Spend £25 on the Modern Flash book and build properly from day one."
       />

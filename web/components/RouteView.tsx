@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { ArticleLayout, type ArticleField } from '@modern-techstack/theme-mpw';
-import { EditRouteButton } from '@/components/EditRouteButton';
 import { FlashRoutePlayer } from '@/components/FlashRoutePlayer';
 import { resolveRouteFeaturedImage, type RouteDoc } from '@/lib/route-types';
 
@@ -26,7 +25,7 @@ function getValidSwfSrc(extraFields: Record<string, unknown>): string | null {
 
 export function RouteView({ route }: { route: RouteDoc }) {
   const swfSrc = getValidSwfSrc(route.extraFields);
-  const featuredImageSrc = resolveRouteFeaturedImage(route, 'light');
+  const featuredImageSrc = resolveRouteFeaturedImage(route, 'dark');
   const hasFeaturedImage = isRenderableImageSrc(featuredImageSrc);
   const [isFullscreen, setIsFullscreen] = useState(Boolean(swfSrc));
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -123,8 +122,6 @@ export function RouteView({ route }: { route: RouteDoc }) {
 
   return (
     <>
-      <EditRouteButton routeId={route.id} />
-
       {swfSrc && isFullscreen && (
         <div
           role="dialog"

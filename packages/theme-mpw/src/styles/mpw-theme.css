@@ -557,6 +557,12 @@ a:focus-visible {
   color: var(--mpw-color-deep-blueberry);
 }
 
+.mpw-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* Dark 3-Column Feature Pillars */
 .mpw-pillars {
   display: grid;
@@ -577,13 +583,23 @@ a:focus-visible {
   font-size: 1.875rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--mpw-color-charcoal-1);
 }
 
 .mpw-pillar-copy {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
+  color: var(--mpw-color-charcoal-3);
+}
+
+.mpw-section--dark .mpw-pillar-title,
+.mpw-section--slate .mpw-pillar-title {
+  color: #ffffff;
+}
+
+.mpw-section--dark .mpw-pillar-copy,
+.mpw-section--slate .mpw-pillar-copy {
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -622,6 +638,8 @@ a:focus-visible {
 }
 
 .mpw-card {
+  position: relative;
+  cursor: pointer;
   background-color: var(--mpw-color-white);
   border: 1px solid var(--mpw-color-light-grey-1);
   border-radius: var(--mpw-radius);
@@ -633,7 +651,8 @@ a:focus-visible {
   transition: border-color 0.15s ease;
 }
 
-.mpw-card:hover {
+.mpw-card:hover,
+.mpw-card:focus-within {
   border-color: var(--mpw-color-blueberry-1);
 }
 
@@ -690,6 +709,13 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.mpw-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.mpw-card:hover .mpw-card-title a,
 .mpw-card-title a:hover {
   color: var(--mpw-color-blueberry-1);
 }

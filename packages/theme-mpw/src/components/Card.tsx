@@ -15,20 +15,20 @@ export function Card({
   meta,
   imageSrc,
   imageAlt,
-  footerLabel = 'Read',
+  footerLabel,
   className,
 }: CardProps) {
   return (
     <article className={className ? `mpw-card ${className}` : 'mpw-card'}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
         {imageSrc && (
-          <Link href={href} className="mpw-card-media" aria-hidden="true" tabIndex={-1}>
+          <div className="mpw-card-media" aria-hidden="true">
             <img
               src={imageSrc}
               alt={imageAlt ?? title}
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
-          </Link>
+          </div>
         )}
 
         {(badge || meta) && (
@@ -45,12 +45,14 @@ export function Card({
         {excerpt && <p className="mpw-card-excerpt">{excerpt}</p>}
       </div>
 
-      <div className="mpw-card-footer">
-        <span>{footerLabel}</span>
-        <Link href={href} className="mpw-card-arrow" aria-label={`Open ${title}`}>
-          →
-        </Link>
-      </div>
+      {footerLabel && (
+        <div className="mpw-card-footer">
+          <span>{footerLabel}</span>
+          <span className="mpw-card-arrow" aria-hidden="true">
+            →
+          </span>
+        </div>
+      )}
     </article>
   );
 }

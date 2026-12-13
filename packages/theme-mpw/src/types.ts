@@ -21,6 +21,7 @@ export interface ThemeSiteConfig {
   siteName: string;
   homeHref?: string;
   brandLogo?: ReactNode;
+  footerBrandLogo?: ReactNode;
   navItems: NavItem[];
   cta?: {
     label: string;
@@ -45,6 +46,7 @@ export interface ButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   variant?: 'primary' | 'outline-dark' | 'outline-light' | 'ghost';
+  disabled?: boolean;
   className?: string;
   ariaLabel?: string;
 }

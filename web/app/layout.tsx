@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { EB_Garamond, IBM_Plex_Mono, Inter } from 'next/font/google';
 import '@modern-techstack/theme-mpw/styles.css';
 import './globals.css';
-import { AuthProvider } from '@/components/AuthProvider';
 import { WebThemeShell } from '@/components/WebThemeShell';
 
 const ebGaramond = EB_Garamond({
@@ -54,9 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${ebGaramond.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
       <body>
-        <AuthProvider>
-          <WebThemeShell>{children}</WebThemeShell>
-        </AuthProvider>
+        <WebThemeShell>{children}</WebThemeShell>
       </body>
     </html>
   );

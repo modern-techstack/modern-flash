@@ -68,4 +68,4 @@ export const RESERVED_ROUTE_FIELDS = new Set([
   'updatedAt',
 ]);
 
-export const RESERVED_ROUTE_PREFIXES = new Set(['admin', 'api', '_next']);
+export const RESERVED_ROUTE_PREFIXES = new Set(['api', '_next']);

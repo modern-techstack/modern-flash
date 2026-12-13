@@ -14,27 +14,21 @@ export const siteConfig: ThemeSiteConfig = {
   }),
   navItems: [
     { label: 'Home', href: '/' },
-    { label: 'Admin', href: '/admin' },
   ],
-  cta: {
-    label: 'Admin',
-    href: '/admin',
-  },
   footerColumns: [
+    {
+      heading: 'Ecosystem',
+      links: [
+        { label: 'Modern WordPress', href: 'https://modern-wordpress.pro/' },
+        { label: 'Modern Publishing', href: 'https://modern-publishing.pro/' },
+        { label: 'Modern Techstack', href: 'https://modern-techstack.pro/' },
+      ],
+    },
     {
       heading: 'Platform',
       links: [
         { label: 'Home', href: '/' },
-        { label: 'Admin CMS', href: '/admin' },
         { label: 'Modern Flash Book (£25)', href: 'https://modern-publishing.pro/books/modern-flash/', external: true },
-      ],
-    },
-    {
-      heading: 'Ecosystem',
-      links: [
-        { label: 'Modern WordPress', href: 'https://modern-wordpress.pro/', external: true },
-        { label: 'Modern Publishing', href: 'https://modern-publishing.pro/', external: true },
-        { label: 'Modern Flash', href: 'https://modern-flash.pro/', external: true },
       ],
     },
     {
