@@ -26,7 +26,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
         return pathSlug;
       }
     }
-    return 'budbuddies';
+    return 'battletank';
   })();
 
   // Studio canvas is dark-themed; mark host document for MovieClip auto-detection
@@ -278,18 +278,18 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
               {[
-                { id: 'budbuddies', label: 'BudBuddies 🎄' },
+                { id: 'battletank', label: 'Battletank 🛡️' },
                 { id: 'starfighter', label: 'StarFighter 🚀' },
                 { id: 'flash-story', label: 'Flash Story ✨' },
                 { id: '3d-town', label: '3D Town 🏙️' },
                 { id: 'womblator', label: 'Womblator 🌀' },
                 { id: 'typewriter', label: 'Typewriter ⌨️' },
                 { id: 'goldlabel', label: 'Goldlabel° ✨' },
-                { id: 'battletank', label: 'Battletank 🛡️' },
                 { id: 'timemachine', label: 'Time Machine ⏳' },
                 { id: 'poker-dice', label: 'Poker Dice 🎲' },
                 { id: 'three-d-dice', label: '3D Dice 🎲' },
                 { id: 'info-dice', label: 'InfoDice 🎲' },
+                { id: 'budbuddies', label: 'BudBuddies 🎄' },
               ].map((m) => (
                 <button
                   key={m.id}

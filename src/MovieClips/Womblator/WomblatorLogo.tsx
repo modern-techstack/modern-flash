@@ -158,7 +158,7 @@ export function WomblatorLogo({
           />
           <g clipPath={`url(#${crtClipId})`}>
             <image
-              href={madameCholetImg}
+              href={typeof madameCholetImg === 'string' ? madameCholetImg : (madameCholetImg as { src: string }).src}
               x="-4"
               y="9"
               width="140"
@@ -192,7 +192,7 @@ export function WomblatorLogo({
           />
           <g clipPath={`url(#${noseClipId})`}>
             <image
-              href={madameCholetImg}
+              href={typeof madameCholetImg === 'string' ? madameCholetImg : (madameCholetImg as { src: string }).src}
               x="-4"
               y="9"
               width="140"

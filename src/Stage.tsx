@@ -31,6 +31,7 @@ export const Stage = forwardRef<HTMLDivElement, StageProps>(function Stage(
   return (
     <div
       ref={ref}
+      data-stage="true"
       className={`flash-stage ${className ?? ''}`.trim()}
       style={stageStyle}
       onClick={onClick}

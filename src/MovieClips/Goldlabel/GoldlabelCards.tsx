@@ -440,7 +440,7 @@ const SproingCardButton: FC<SproingCardButtonProps> = ({
                     }}
                   >
                     <img
-                      src={womblatorBgThumb}
+                      src={typeof womblatorBgThumb === 'string' ? womblatorBgThumb : (womblatorBgThumb as { src: string }).src}
                       alt=""
                       style={{
                         position: 'absolute',

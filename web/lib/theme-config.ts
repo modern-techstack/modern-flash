@@ -12,8 +12,30 @@ export const siteConfig: ThemeSiteConfig = {
     className: 'mpw-brand-logo',
     'aria-hidden': true,
   }),
+  footerBrandLogo: createElement(
+    'svg',
+    {
+      width: 30,
+      height: 30,
+      viewBox: '0 0 512 512',
+      fill: 'none',
+      xmlns: 'http://www.w3.org/2000/svg',
+      className: 'mpw-brand-logo',
+      'aria-hidden': true,
+    },
+    createElement(
+      'g',
+      { transform: 'translate(157.4094, 52.4107)', fill: '#FFFFFF' },
+      createElement('polygon', {
+        points:
+          '79.4148391 0 0 192.091471 75.2351105 192.091471 33.437827 392.534744 183.908049 146.156554 108.672937 146.156554 154.64995 0',
+      }),
+    ),
+  ),
   navItems: [
-    { label: 'Home', href: '/' },
+    { label: 'Examples', href: '/examples' },
+    { label: 'Studio', href: '/studio' },
+    { label: 'Docs', href: '/docs' },
   ],
   footerColumns: [
     {
@@ -25,10 +47,11 @@ export const siteConfig: ThemeSiteConfig = {
       ],
     },
     {
-      heading: 'Platform',
+      heading: 'Docs',
       links: [
-        { label: 'Home', href: '/' },
-        { label: 'Modern Flash Book (£25)', href: 'https://modern-publishing.pro/books/modern-flash/', external: true },
+        { label: 'Table of Contents', href: '/docs' },
+        { label: 'Basics', href: '/docs/basics' },
+        { label: 'Flash Through the Ages', href: '/docs/flash-through-the-ages' },
       ],
     },
     {
@@ -39,14 +62,16 @@ export const siteConfig: ThemeSiteConfig = {
       ],
     },
     {
-      heading: 'Packages',
+      heading: 'Examples',
       links: [
-        { label: '@modern-techstack/theme-mpw', href: '/' },
+        { label: 'Womblator', href: '/womblator' },
+        { label: 'Poker Dice', href: '/poker-dice' },
+        { label: 'Time Machine', href: '/timemachine' },
       ],
     },
   ],
   footerTagline: 'Code is Free.',
-  conformanceHref: '/government-standard-audit',
+  conformanceHref: '/docs/standards',
   conformanceLabel: createElement('img', {
     src: '/government-standard-badge.svg',
     alt: 'Government Standard: Compliant',

@@ -2,6 +2,7 @@ import { forwardRef, lazy, Suspense, useEffect, useImperativeHandle, useRef } fr
 import { gsap } from 'gsap';
 import { Stage } from './Stage';
 import { Base, Rank, Suit } from './MovieClips/PlayingCards';
+import { Pingpongball } from './MovieClips/Pingpongball';
 import { TitleText, AgentText } from './MovieClips/Typography';
 import { FlashStory } from './MovieClips/FlashStory';
 import { GameMenu } from './MovieClips/GameMenu';
@@ -9,9 +10,6 @@ import { getActionScript, corkScrew } from './ActionScript';
 import type { FlashHandle, FlashProps, PromptSceneElement } from './types';
 
 const Logo = lazy(() => import('./MovieClips/Logo').then((m) => ({ default: m.Logo })));
-const Pingpongball = lazy(() =>
-  import('./MovieClips/Pingpongball').then((m) => ({ default: m.Pingpongball }))
-);
 const SpriteMC = lazy(() =>
   import('./MovieClips/Sprite').then((m) => ({ default: m.SpriteMC }))
 );
@@ -215,7 +213,11 @@ export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
       case 'ball':
         return (
           <div key={el.id} data-element-id={el.id} style={commonStyle}>
-            <Pingpongball color={(el.props.color as string) || '#C09F52'} size={(el.props.size as number) || 48} />
+            <Pingpongball
+              color={(el.props.color as string) || '#C09F52'}
+              size={(el.props.size as number) || 48}
+              style={{ position: 'relative', left: 0, top: 0 }}
+            />
           </div>
         );
       case 'logo':
@@ -306,7 +308,23 @@ export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
       case 'nx':
         return <Logo />;
       case 'pingpong':
-        return <Pingpongball />;
+        return (
+          <div
+            data-movie-target="pingpong"
+            style={{ position: 'relative', width: 56, height: 56 }}
+          >
+            <Pingpongball
+              color="#F59E0B"
+              size={56}
+              style={{
+                position: 'relative',
+                left: 0,
+                top: 0,
+                filter: 'drop-shadow(0 0 16px rgba(245, 158, 11, 0.75))',
+              }}
+            />
+          </div>
+        );
       case 'playing-cards':
       case 'deal':
         return (

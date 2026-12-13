@@ -43,6 +43,8 @@ export interface ThemeShellProps {
 export interface ButtonProps {
   children: ReactNode;
   href?: string;
+  target?: string;
+  rel?: string;
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   variant?: 'primary' | 'outline-dark' | 'outline-light' | 'ghost';
@@ -72,8 +74,8 @@ export interface HeroProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
-  primaryAction?: { label: string; href: string };
-  secondaryAction?: { label: string; href: string };
+  primaryAction?: { label: string; href: string; target?: string; rel?: string };
+  secondaryAction?: { label: string; href: string; target?: string; rel?: string };
   showcase?: ReactNode;
   className?: string;
 }

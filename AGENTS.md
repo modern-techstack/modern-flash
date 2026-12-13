@@ -94,7 +94,6 @@ This repository centres on Flash movie development targeting Vite Studio (`http:
 - **Deferred Compilation Gate**: Agents must NOT run `pnpm run compile`, `pnpm run sync`, `pnpm run build:movies`, or packaging routines after routine authoring edits. Compilation remains dormant until explicitly instructed.
 - **Single-Movie Compilation (`compile <movie>`)**: When the commander instructs **"compile <movie>"** (for example, `"compile goldlabel"`), execute `pnpm run compile <movie>` (case-insensitive against `src/player/movies/*.swf.ts`). This compiles that movie alongside the library, bundle, and `<flash-player>` runtime, then publishes the updated artifacts to `public/`, `themes-plugins/plugins/mwp-flash/dist/`, and `../nx-private/apps/goldlabel/public/flash/`.
 - **Full Compilation (`compile` or `compile all`)**: When the commander instructs **"compile"** or **"compile all"**, execute `pnpm run compile` (or `pnpm run compile all`) to compile every movie in `src/player/movies/*.swf.ts` and publish all targets.
-- **Production Studio Release (`deploy studio`)**: When instructed to deploy Studio to production (`https://studio.modern-flash.pro/`), execute `bash scripts/deploy.sh studio`.
 
 ## Flash Player Runtime & SWF Export Invariant
 
