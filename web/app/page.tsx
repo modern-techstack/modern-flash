@@ -4,10 +4,13 @@ import {
   Hero,
   SectionBand,
 } from '@modern-techstack/theme-mpw';
+import { HomeSpriteSection } from '@/components/HomeSpriteSection';
 
 export default function HomePage() {
   return (
     <>
+      <HomeSpriteSection />
+
       <SectionBand id="studio" className="mpw-section--reversed">
         <div>
           <span className="mpw-section-eyebrow">Developer</span>
