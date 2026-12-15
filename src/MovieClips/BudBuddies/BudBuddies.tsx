@@ -11,7 +11,17 @@ import { prefersReducedMotion } from '../../themes/apple/sproing';
 import { ShareBtn } from '../../components/ShareBtn';
 import { DieStage, type DieStageHandle } from '../InfoDice/DieStage';
 import type { InfoDiceCardItem } from '../InfoDice/characters';
+import type { CubeFaceId } from '../PokerDice/types';
 import logoSvgUrl from './assets/logo-footer-optimised.svg';
+
+const PRODUCT_FACE_ORDER: readonly CubeFaceId[] = [
+  'front',
+  'right',
+  'top',
+  'bottom',
+  'left',
+  'back',
+];
 import { BUDBUDDIES_PRODUCTS, type BudBuddiesProductCard } from './products';
 import type { BudBuddiesProps } from './types';
 
@@ -132,6 +142,23 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
     setIsRollAnimating(true);
     dieRef.current?.roll();
   }, [isRollAnimating]);
+
+  const stepProduct = useCallback(
+    (direction: 1 | -1) => {
+      if (isRollAnimating) return;
+      const currentIndex = BUDBUDDIES_PRODUCTS.findIndex(
+        (p) => p.id === activeProduct.id,
+      );
+      const baseIndex = currentIndex >= 0 ? currentIndex : 0;
+      const nextIndex =
+        (baseIndex + direction + BUDBUDDIES_PRODUCTS.length) %
+        BUDBUDDIES_PRODUCTS.length;
+      const targetFace = PRODUCT_FACE_ORDER[nextIndex];
+      setIsRollAnimating(true);
+      dieRef.current?.rollToFace(targetFace, direction);
+    },
+    [activeProduct.id, isRollAnimating],
+  );
 
   const handleRollComplete = useCallback((landedCard: InfoDiceCardItem) => {
     setIsRollAnimating(false);
@@ -257,13 +284,13 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
         {
           opacity: 0,
           scale: 0.35,
-          rotation: 34,
-          transformOrigin: '35% 65%',
+          rotation: -65,
+          transformOrigin: '50% 50%',
         },
         {
           opacity: 1,
           scale: 1,
-          rotation: 14,
+          rotation: -85,
           duration: 0.8 / s,
           ease: 'back.out(1.9)',
         },
@@ -820,13 +847,13 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
           aria-hidden="true"
           style={{
             position: 'absolute',
-            right: 'clamp(-34px, -5.5vw, -18px)',
-            top: 'clamp(-36px, -6vw, -18px)',
-            width: 'clamp(76px, 16vw, 114px)',
+            right: 'clamp(-52px, -8vw, -32px)',
+            top: 'clamp(-16px, -2.5vw, -6px)',
+            width: 'clamp(54px, 11.5vw, 78px)',
             height: 'auto',
             zIndex: 4,
             pointerEvents: 'none',
-            transform: 'rotate(14deg)',
+            transform: 'rotate(-85deg)',
             filter: 'drop-shadow(0 8px 14px rgba(8, 2, 12, 0.6))',
           }}
         >
@@ -974,54 +1001,175 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          gap: 'clamp(10px, 3vw, 24px)',
+          paddingTop: 'clamp(22px, 4.5vh, 48px)',
         }}
       >
+        {!isRollAnimating && (
+          <button
+            type="button"
+            aria-label="Previous product"
+            title="Previous product"
+            onClick={() => stepProduct(-1)}
+            style={{
+              flexShrink: 0,
+              width: 'clamp(36px, 5vw, 44px)',
+              height: 'clamp(36px, 5vw, 44px)',
+              borderRadius: '999px',
+              border: '1px solid rgba(138, 106, 173, 0.45)',
+              background: 'rgba(49, 24, 62, 0.72)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              color: '#F8ECC3',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              boxShadow: '0 8px 20px rgba(10, 4, 14, 0.45)',
+            }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        )}
         <DieStage
           ref={dieRef}
           mode="dark"
-          autoSpin={!isRollAnimating}
+          autoSpin={false}
           isRolling={isRollAnimating}
           speed={speed}
-          size="clamp(132px, 23dvh, 204px)"
+          size="clamp(185px, 32dvh, 290px)"
           cards={BUDBUDDIES_PRODUCTS}
           onDieClick={triggerRoll}
           onRollComplete={handleRollComplete}
         />
+        {!isRollAnimating && (
+          <button
+            type="button"
+            aria-label="Next product"
+            title="Next product"
+            onClick={() => stepProduct(1)}
+            style={{
+              flexShrink: 0,
+              width: 'clamp(36px, 5vw, 44px)',
+              height: 'clamp(36px, 5vw, 44px)',
+              borderRadius: '999px',
+              border: '1px solid rgba(138, 106, 173, 0.45)',
+              background: 'rgba(49, 24, 62, 0.72)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              color: '#F8ECC3',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              boxShadow: '0 8px 20px rgba(10, 4, 14, 0.45)',
+            }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        )}
       </div>
 
-      {/* Festive Product Card */}
+      {/* Festive Product Card + Centered CTA Slot */}
       <div
-        ref={cardRef}
         style={{
           position: 'relative',
           zIndex: 4,
           flexShrink: 0,
           width: '100%',
           maxWidth: 'min(480px, 92vw)',
-          minHeight: 'clamp(165px, 23dvh, 220px)',
-          background:
-            'linear-gradient(155deg, rgba(49, 24, 62, 0.88) 0%, rgba(25, 11, 33, 0.92) 100%)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          border: '1px solid rgba(138, 106, 173, 0.36)',
-          borderRadius: '18px',
-          padding: 'clamp(16px, 2.6vh, 24px) clamp(16px, 3vw, 24px)',
-          boxShadow: '0 16px 36px rgba(10, 4, 14, 0.55)',
+          height: 'clamp(220px, 30dvh, 270px)',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
-          gap: 'clamp(12px, 2.4vw, 18px)',
+          justifyContent: 'flex-end',
+          gap: 'clamp(10px, 1.8vh, 16px)',
           boxSizing: 'border-box',
         }}
       >
         <div
           style={{
             flex: 1,
-            minWidth: 0,
+            minHeight: 0,
+            width: '100%',
             display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
+          <div
+            ref={cardRef}
+            style={{
+              width: '100%',
+              maxHeight: '100%',
+              overflow: 'hidden',
+              background: isRollAnimating
+                ? 'transparent'
+                : 'linear-gradient(155deg, rgba(49, 24, 62, 0.88) 0%, rgba(25, 11, 33, 0.92) 100%)',
+              backdropFilter: isRollAnimating ? 'none' : 'blur(12px)',
+              WebkitBackdropFilter: isRollAnimating ? 'none' : 'blur(12px)',
+              border: isRollAnimating
+                ? '1px solid transparent'
+                : '1px solid rgba(138, 106, 173, 0.36)',
+              borderRadius: '18px',
+              padding: isRollAnimating
+                ? 0
+                : 'clamp(14px, 2.2vh, 20px) clamp(16px, 3vw, 24px)',
+              boxShadow: isRollAnimating ? 'none' : '0 16px 36px rgba(10, 4, 14, 0.55)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'stretch',
+              boxSizing: 'border-box',
+            }}
+          >
+          {!isRollAnimating && (
+            <div
+              style={{
+                minWidth: 0,
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 'clamp(6px, 1.2vh, 12px)',
+              }}
+            >
+          <div
+            style={{
+              fontSize: 'clamp(13px, 1.9vw, 16px)',
+              fontWeight: 700,
+              color: '#F8ECC3',
+              lineHeight: 1.25,
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            }}
+          >
+            {activeProduct.title}
+          </div>
           <span
             style={{
               alignSelf: 'flex-start',
@@ -1040,20 +1188,6 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
           </span>
           <div
             style={{
-              fontSize: 'clamp(13px, 1.9vw, 16px)',
-              fontWeight: 700,
-              color: '#F8ECC3',
-              lineHeight: 1.25,
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-            }}
-          >
-            {activeProduct.title}
-          </div>
-          <div
-            style={{
               fontSize: 'clamp(11px, 1.4vw, 12px)',
               color: '#C4B2D9',
               whiteSpace: 'nowrap',
@@ -1069,51 +1203,57 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
               color: '#D9CBE8',
               lineHeight: 1.38,
               display: '-webkit-box',
-              WebkitLineClamp: 3,
+              WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
               overflow: 'hidden',
             }}
           >
             {activeProduct.body}
           </div>
+            </div>
+          )}
+          </div>
         </div>
 
-        <a
-          href={activeProduct.ctaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            flexShrink: 0,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: 'clamp(8px, 1.4vh, 10px) clamp(12px, 2.2vw, 16px)',
-            borderRadius: '12px',
-            background: '#FFCB07',
-            color: '#1B0B24',
-            fontSize: 'clamp(12px, 1.5vw, 13px)',
-            fontWeight: 800,
-            textDecoration: 'none',
-            boxShadow: '0 6px 16px rgba(255, 203, 7, 0.28)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          <span>{activeProduct.ctaLabel}</span>
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        {!isRollAnimating && (
+          <a
+            href={activeProduct.ctaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              flexShrink: 0,
+              alignSelf: 'center',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: 'clamp(8px, 1.4vh, 10px) clamp(14px, 2.4vw, 18px)',
+              borderRadius: '12px',
+              background: '#FFCB07',
+              color: '#1B0B24',
+              fontSize: 'clamp(12px, 1.5vw, 13px)',
+              fontWeight: 800,
+              textDecoration: 'none',
+              boxShadow: '0 6px 16px rgba(255, 203, 7, 0.28)',
+              whiteSpace: 'nowrap',
+            }}
           >
-            <path d="M7 17 17 7" />
-            <path d="M7 7h10v10" />
-          </svg>
-        </a>
+            <span>{activeProduct.ctaLabel}</span>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        )}
       </div>
 
       {/* Bottom-center Share Button */}
