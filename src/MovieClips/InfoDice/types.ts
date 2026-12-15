@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import type { ShareDialogTheme } from '../../components/ShareBtn';
 
 export type InfoDiceMode = 'light' | 'dark';
 
@@ -116,6 +117,46 @@ export interface InfoDiceProps {
    * Optional visitor fingerprint ID displayed at the top centre of the stage.
    */
   fingerprint?: string | null;
+
+  /**
+   * When true, hides the bottom stage control buttons (Roll / Reset).
+   */
+  hideControls?: boolean;
+
+  /**
+   * When true, clicking the 3D die rolls it instead of opening the front face's info card.
+   */
+  rollOnDieClick?: boolean;
+
+  /**
+   * When true and initialState is 'die', immediately rolls the die on mount.
+   */
+  rollOnMount?: boolean;
+
+  /**
+   * Optional placement of the ShareBtn ('bottom-right' default, or 'bottom-center').
+   */
+  sharePosition?: 'bottom-right' | 'bottom-center';
+
+  /**
+   * Optional theme for the ShareDialog opened by ShareBtn.
+   */
+  shareTheme?: ShareDialogTheme;
+
+  /**
+   * Optional share title passed to ShareBtn.
+   */
+  shareTitle?: string;
+
+  /**
+   * Optional share description passed to ShareBtn.
+   */
+  shareDescription?: string;
+
+  /**
+   * Optional share preview image passed to ShareBtn.
+   */
+  shareImage?: string;
 
   /**
    * Optional right offset override for the bottom-right ShareBtn (e.g. when hosted alongside a sound toggle).

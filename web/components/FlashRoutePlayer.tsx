@@ -53,11 +53,6 @@ function ensureFlashPlayerLoaded(): Promise<void> {
   return playerScriptPromise;
 }
 
-function extractFilename(src: string): string {
-  const clean = src.split('?')[0].split('#')[0];
-  return clean.split('/').filter(Boolean).pop() || src;
-}
-
 const MUTE_STORAGE_KEY = 'modern_flash_sound_muted';
 
 function syncShadowMediaMute(host: FlashPlayerDOMElement, muted: boolean, resumeIfPaused: boolean): void {
@@ -144,7 +139,6 @@ export function FlashRoutePlayer({ src, title, soundEnabled = true }: FlashRoute
   }
 
   if (!ready) {
-    const filename = extractFilename(src);
     return (
       <div
         role="status"
@@ -165,7 +159,6 @@ export function FlashRoutePlayer({ src, title, soundEnabled = true }: FlashRoute
           textAlign: 'center',
         }}
       >
-        <span style={{ fontWeight: 600, color: '#ffffff' }}>{filename}</span>
         <span style={{ fontSize: '11px', color: '#a1a1aa' }}>Initialising Flash Player…</span>
       </div>
     );

@@ -100,33 +100,21 @@ const PLAYER_STYLES = `
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 220px;
   max-width: 90%;
 }
 
-.flash-preloader-meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  letter-spacing: 0.02em;
-}
-
-.flash-preloader-filename {
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.flash-preloader-size {
-  color: #a1a1aa;
+.flash-preloader-logo {
+  display: block;
+  height: 48px;
+  width: auto;
 }
 
 .flash-preloader-track {
   width: 220px;
   max-width: 100%;
-  height: 6px;
+  height: 3px;
   background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   overflow: hidden;
@@ -195,8 +183,6 @@ export class FlashPlayerElement extends HTMLElement {
   private viewportEl!: HTMLDivElement;
   private canvasEl!: HTMLDivElement;
   private overlayEl!: HTMLDivElement;
-  private preloaderFilenameEl!: HTMLSpanElement;
-  private preloaderSizeEl!: HTMLSpanElement;
   private preloaderFillEl!: HTMLDivElement;
   private preloaderStatusEl!: HTMLSpanElement;
   private activeInstance: FlashMovieInstance | null = null;
@@ -312,10 +298,15 @@ export class FlashPlayerElement extends HTMLElement {
     this.overlayEl.className = 'flash-loading-overlay hidden';
     this.overlayEl.innerHTML = `
       <div class="flash-preloader-card" role="status" aria-live="polite">
-        <div class="flash-preloader-meta">
-          <span class="flash-preloader-filename">Loading…</span>
-          <span class="flash-preloader-size"></span>
-        </div>
+        <svg class="flash-preloader-logo" viewBox="0 0 365.270812 750" aria-hidden="true">
+          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <g>
+              <polygon fill="#FFFFFF" points="174.782997 18.9127238 32.2922567 363.574453 167.283484 363.574453 92.2883576 723.221475 362.270812 281.155344 227.279585 281.155344 309.774223 18.9127238" />
+              <polygon fill="#FFFFFF" points="147.49074 -19 5 325.66173 139.991227 325.66173 64.996101 685.308751 334.978556 243.24262 199.987328 243.24262 282.481967 -19" />
+              <path d="M289.43833,6.55701885 L207.058908,261.027632 L354.948807,261.027632 L82.4844644,721.837385 L160.142671,340.84079 L11.7166474,340.84079 L149.8754,6.55701885 L289.43833,6.55701885 Z" stroke="#000000" stroke-width="10" fill="#FCFF20" fill-rule="nonzero" />
+            </g>
+          </g>
+        </svg>
         <div class="flash-preloader-track">
           <div class="flash-preloader-fill indeterminate"></div>
         </div>
@@ -323,8 +314,6 @@ export class FlashPlayerElement extends HTMLElement {
       </div>
     `;
 
-    this.preloaderFilenameEl = this.overlayEl.querySelector('.flash-preloader-filename') as HTMLSpanElement;
-    this.preloaderSizeEl = this.overlayEl.querySelector('.flash-preloader-size') as HTMLSpanElement;
     this.preloaderFillEl = this.overlayEl.querySelector('.flash-preloader-fill') as HTMLDivElement;
     this.preloaderStatusEl = this.overlayEl.querySelector('.flash-preloader-status') as HTMLSpanElement;
 
@@ -419,6 +408,14 @@ export class FlashPlayerElement extends HTMLElement {
       }
 
       this.activeDefinition = definition;
+      if (this.preloaderFillEl) {
+        this.preloaderFillEl.classList.remove('indeterminate');
+        this.preloaderFillEl.style.width = '100%';
+      }
+      if (this.preloaderStatusEl) {
+        this.preloaderStatusEl.textContent = 'Loading complete';
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
       this.mountMovie(definition);
       this.showLoading(false);
       this.dispatchCustomEvent('flash:loaded', {
@@ -442,33 +439,29 @@ export class FlashPlayerElement extends HTMLElement {
   }
 
   private formatBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0B';
+    if (bytes < 1024) return `${bytes}B`;
+    if (bytes < 1024 * 1024) return `${parseFloat((bytes / 1024).toFixed(1))}KB`;
+    return `${parseFloat((bytes / (1024 * 1024)).toFixed(2))}MB`;
   }
 
   private updatePreloader(filename: string, loadedBytes: number, totalBytes: number): void {
     if (!this.overlayEl) return;
 
-    this.preloaderFilenameEl.textContent = filename;
-    this.preloaderSizeEl.textContent =
-      totalBytes > 0
-        ? `(${this.formatBytes(totalBytes)})`
-        : loadedBytes > 0
-          ? `(${this.formatBytes(loadedBytes)})`
-          : '';
-
     if (totalBytes > 0) {
       const pct = Math.min(100, Math.round((loadedBytes / totalBytes) * 100));
       this.preloaderFillEl.classList.remove('indeterminate');
       this.preloaderFillEl.style.width = `${pct}%`;
-      this.preloaderStatusEl.textContent = `Loading ${this.formatBytes(loadedBytes)} of ${this.formatBytes(totalBytes)}`;
+      this.preloaderStatusEl.textContent = `Loading ${filename} (${this.formatBytes(loadedBytes)} of ${this.formatBytes(totalBytes)})`;
     } else {
       this.preloaderFillEl.classList.add('indeterminate');
       this.preloaderFillEl.style.width = '';
       this.preloaderStatusEl.textContent =
-        loadedBytes > 0 ? `Loading ${this.formatBytes(loadedBytes)}…` : 'Loading…';
+        loadedBytes > 0
+          ? `Loading ${filename} (${this.formatBytes(loadedBytes)})`
+          : filename
+            ? `Loading ${filename}…`
+            : 'Loading…';
     }
   }
 

@@ -6,40 +6,48 @@ import {
 } from '@modern-techstack/theme-mpw';
 import { HomeSpriteSection } from '@/components/HomeSpriteSection';
 
+const BOOK_URL =
+  process.env.NODE_ENV === 'development'
+    ? 'http://localhost:8083/books/modern-flash/'
+    : 'https://modern-publishing.pro/books/modern-flash/';
+
 export default function HomePage() {
   return (
     <>
       <HomeSpriteSection />
 
-      <SectionBand id="studio" className="mpw-section--reversed">
-        <div>
-          <span className="mpw-section-eyebrow">Developer</span>
-          <h2 className="mpw-section-title">Studio</h2>
-          <p className="mpw-section-lead">
-            An interactive stage workbench for inspecting MovieClips, scrubbing timelines, adjusting playback speed, and testing compiled .swf.js bundles directly in the browser.
-          </p>
-          <div className="mpw-hero-actions" style={{ marginTop: '1.75rem' }}>
-            <Button href="/studio" variant="primary">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <polygon points="10 7.5 15.5 10.5 10 13.5 10 7.5" fill="currentColor" stroke="none" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-                <span>Demo</span>
-              </span>
-            </Button>
+      <SectionBand id="docs" className="mpw-section--reversed">
+        <div className="mpw-hero-grid" style={{ alignItems: 'center' }}>
+          <div>
+            <span className="mpw-section-eyebrow">Documentation &amp; Book</span>
+            <h2 className="mpw-section-title">Well documented. Properly explained.</h2>
+            <p className="mpw-section-lead">
+              Every part of Modern Flash is documented in full: the Stage, MovieClips, ActionScript timelines, the &lt;flash-player&gt; Web Component, Docker and VM operations, and Government Standard conformance. If you want the complete architectural story and 25 years of hands-on experience in one place, pick up the Modern Flash book.
+            </p>
+            <div className="mpw-hero-actions" style={{ marginTop: '1.75rem' }}>
+              <Button href="/docs" variant="primary">
+                <span>Read the Docs</span>
+              </Button>
+              <Button href={BOOK_URL} variant="outline-dark">
+                <span>Get the Book (£25)</span>
+              </Button>
+            </div>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <a
+              href={BOOK_URL}
+              target="_self"
+              className="mpw-studio-card"
+              style={{ maxWidth: '240px', width: '100%' }}
+              aria-label="Buy The Book: Modern Flash"
+            >
+              <img
+                src="/modern-flash-cover.jpg"
+                alt="Modern Flash book cover"
+                width={240}
+                height={320}
+              />
+            </a>
           </div>
         </div>
       </SectionBand>

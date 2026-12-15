@@ -1,27 +1,36 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Breadcrumbs } from '@modern-techstack/theme-mpw';
 
 export const metadata: Metadata = {
   title: 'Flash Through the Ages | Docs | Modern Flash',
-  description: 'A brief history of Flash from FutureSplash Animator to Modern Flash on React and TypeScript.',
+  description: 'A history of Flash from FutureSplash Animator in 1996 to Modern Flash on React, TypeScript, SVG, and GSAP.',
 };
 
 const eraSections = [
   {
     title: 'FutureSplash & Early Macromedia (1996–2005)',
-    summary: 'Placeholder: Vector animation for dial-up bandwidth, timeline-first authoring, and the rise of ActionScript 1 and 2.',
+    href: '/docs/flash-through-the-ages/futuresplash-and-macromedia',
+    summary:
+      'Vector animation built for dial-up bandwidth, timeline-first authoring, and the rise of ActionScript 1 and 2.',
   },
   {
     title: 'The Adobe Era & ActionScript 3 (2005–2015)',
-    summary: 'Placeholder: Display lists, AVM2 performance, rich internet applications, and the mobile browser turning point.',
+    href: '/docs/flash-through-the-ages/adobe-and-actionscript-3',
+    summary:
+      'Typed display lists, AVM2 JIT performance, rich internet applications, and the mobile browser turning point.',
   },
   {
     title: 'End of Life & The Open Web (2015–2020)',
-    summary: 'Placeholder: Plugin deprecation, WebGL and Canvas adoption, and what disappeared when the Flash Player vanished.',
+    href: '/docs/flash-through-the-ages/end-of-life-and-open-web',
+    summary:
+      'NPAPI plugin deprecation, HTML5 Canvas and CSS keyframes, and the authoring model that disappeared when the player vanished.',
   },
   {
     title: 'Modern Flash (Present)',
-    summary: 'Placeholder: Rebuilding the Stage, MovieClip, and timeline programming model natively in React and TypeScript.',
+    href: '/docs/flash-through-the-ages/modern-flash',
+    summary:
+      'Rebuilding the Stage, MovieClip, and ActionScript timeline programming model natively in React, TypeScript, SVG, and GSAP.',
   },
 ];
 
@@ -43,29 +52,45 @@ export default function DocsFlashThroughTheAgesPage() {
         Flash Through the Ages
       </h1>
       <p className="mpw-section-lead" style={{ marginBottom: '2rem' }}>
-        Placeholder content: tracing how the Flash programming model evolved from 1990s vector timelines to Modern Flash.
+        Tracing how the Flash programming model evolved from 1990s vector timelines to Modern Flash on open web standards.
       </p>
 
-      <div style={{ display: 'grid', gap: '1.25rem' }}>
-        {eraSections.map((era) => (
-          <section
-            key={era.title}
-            style={{
-              padding: '1.25rem 1.5rem',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              borderRadius: 'var(--mpw-radius)',
-              backgroundColor: 'var(--mpw-color-blueberry-1)',
-            }}
-          >
-            <h2 style={{ margin: '0 0 0.5rem', fontSize: '1.125rem', fontWeight: 600, color: 'var(--mpw-color-white)' }}>
-              {era.title}
-            </h2>
-            <p style={{ margin: 0, fontSize: '0.9375rem', lineHeight: 1.55, color: 'rgba(255, 255, 255, 0.86)' }}>
-              {era.summary}
-            </p>
-          </section>
-        ))}
-      </div>
+      <nav aria-label="Flash Through the Ages eras">
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '1rem' }}>
+          {eraSections.map((era) => (
+            <li key={era.href}>
+              <Link
+                href={era.href}
+                className="mpw-card"
+                style={{
+                  display: 'block',
+                  padding: '1.25rem 1.35rem',
+                  border: '1px solid rgba(255, 255, 255, 0.22)',
+                  borderRadius: 'var(--mpw-radius)',
+                  backgroundColor: 'var(--mpw-color-blueberry-1)',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                }}
+              >
+                <span
+                  style={{
+                    display: 'inline-block',
+                    fontSize: '1.125rem',
+                    fontWeight: 600,
+                    color: 'var(--mpw-color-white)',
+                    marginBottom: '0.4rem',
+                  }}
+                >
+                  {era.title} →
+                </span>
+                <p style={{ margin: 0, fontSize: '0.9375rem', lineHeight: 1.6, color: 'rgba(255, 255, 255, 0.86)' }}>
+                  {era.summary}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
   );
 }

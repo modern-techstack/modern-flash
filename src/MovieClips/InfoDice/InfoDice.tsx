@@ -116,6 +116,14 @@ export const InfoDice: FC<InfoDiceProps> = ({
   onFaceIconUpload,
   onRestart,
   fingerprint,
+  hideControls = false,
+  rollOnDieClick = false,
+  rollOnMount = false,
+  sharePosition = 'bottom-right',
+  shareTheme = 'default',
+  shareTitle = 'InfoDice',
+  shareDescription = 'Interactive 3D InfoDice and unrolled card grid on Modern Flash.',
+  shareImage = '/info-dice-og.png',
   onStateChange,
   onCardSelect,
   onComplete,
@@ -130,7 +138,10 @@ export const InfoDice: FC<InfoDiceProps> = ({
   const resolvedMode: InfoDiceMode = mode ?? theme ?? detectedMode;
   const isDark = resolvedMode === 'dark';
 
-  const [stageState, setStageState] = useState<InfoDiceState>(initialState);
+  const initialRolling = Boolean(rollOnMount && initialState === 'die');
+  const [stageState, setStageState] = useState<InfoDiceState>(
+    initialRolling ? 'rolling' : initialState,
+  );
   const [openCardIndex, setOpenCardIndex] = useState<number | null>(null);
   const [editingField, setEditingField] = useState<
     'title' | 'subtitle' | 'body' | 'chipLabel' | 'appName' | null
@@ -141,7 +152,7 @@ export const InfoDice: FC<InfoDiceProps> = ({
     setPendingFaceFile(null);
   }, [openCardIndex]);
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
-  const [isRollAnimating, setIsRollAnimating] = useState(false);
+  const [isRollAnimating, setIsRollAnimating] = useState(initialRolling);
   const [isUploadingFace, setIsUploadingFace] = useState(false);
   const [isRestarting, setIsRestarting] = useState(false);
   const [showRestartConfirm, setShowRestartConfirm] = useState(false);
@@ -216,7 +227,7 @@ export const InfoDice: FC<InfoDiceProps> = ({
   const dieContainerRef = useRef<HTMLDivElement | null>(null);
   const dieRef = useRef<DieStageHandle | null>(null);
   const wrapTlRef = useRef<gsap.core.Timeline | null>(null);
-  const pendingRollAfterWrapRef = useRef(false);
+  const pendingRollAfterWrapRef = useRef(initialRolling);
 
   // Sync host theme changes when mode/theme is not explicitly controlled
   useEffect(() => {
@@ -533,11 +544,11 @@ export const InfoDice: FC<InfoDiceProps> = ({
   }, []);
 
   const triggerRoll = useCallback(() => {
-    if (stageState !== 'die' && stageState !== 'rolling') return;
+    if (isRollAnimating || (stageState !== 'die' && stageState !== 'rolling')) return;
     setStageState('rolling');
     setIsRollAnimating(true);
     dieRef.current?.roll();
-  }, [stageState]);
+  }, [isRollAnimating, stageState]);
 
   const handleRollComplete = useCallback(() => {
     setIsRollAnimating(false);
@@ -891,23 +902,36 @@ export const InfoDice: FC<InfoDiceProps> = ({
           outline-offset: 3px;
         }
       `}</style>
-      {/* Share Button: Bottom-right */}
+      {/* Share Button */}
       <div
-        style={{
-          position: 'absolute',
-          bottom: 'clamp(12px, 2vh, 20px)',
-          right: shareRightOffset ?? 'clamp(12px, 2vw, 24px)',
-          zIndex: 36,
-          display: 'flex',
-          justifyContent: 'flex-end',
-        }}
+        style={
+          sharePosition === 'bottom-center'
+            ? {
+                position: 'absolute',
+                bottom: 'clamp(2px, 0.8vh, 8px)',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                zIndex: 36,
+                display: 'flex',
+                justifyContent: 'center',
+              }
+            : {
+                position: 'absolute',
+                bottom: 'clamp(12px, 2vh, 20px)',
+                right: shareRightOffset ?? 'clamp(12px, 2vw, 24px)',
+                zIndex: 36,
+                display: 'flex',
+                justifyContent: 'flex-end',
+              }
+        }
       >
         <ShareBtn
           size="fat"
           tone="light"
-          title="InfoDice"
-          description="Interactive 3D InfoDice and unrolled card grid on Modern Flash."
-          image="/info-dice-og.png"
+          title={shareTitle}
+          description={shareDescription}
+          image={shareImage}
+          dialogTheme={shareTheme}
         />
       </div>
 
@@ -1340,74 +1364,76 @@ export const InfoDice: FC<InfoDiceProps> = ({
               isRolling={isRollAnimating}
               speed={speed}
               cards={cards}
-              onDieClick={handleOpenFromDie}
+              onDieClick={rollOnDieClick ? triggerRoll : handleOpenFromDie}
               onRollComplete={handleRollComplete}
             />
           </div>
         )}
 
         {/* Shared Roll / Roll again slot so both sit at the exact same Y */}
-        <div
-          data-role="stage-controls"
-          style={{
-            height: '52px',
-            marginTop: 'clamp(12px, 2vh, 20px)',
-            marginBottom: 'clamp(12px, 2vh, 20px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '10px',
-            flexShrink: 0,
-          }}
-        >
-          {stageState === 'unrolled' && (
-            <>
-              <AppleButton
-                variant="primary"
-                size="md"
-                label=""
-                ariaLabel="Delete saved InfoDice and return to game menu"
-                leadingIcon={<RestartIcon />}
-                disabled={isRestarting}
-                style={{ paddingLeft: '14px', paddingRight: '14px', gap: 0 }}
-                onClick={() => setShowRestartConfirm(true)}
-              />
-              <AppleButton
-                ref={actionBtnRef}
-                variant="primary"
-                size="md"
-                label="Roll"
-                ariaLabel="Wrap into 3D Die and roll"
-                leadingIcon={<DiceIcon />}
-                onClick={startWrapToDie}
-              />
-            </>
-          )}
-          {(stageState === 'die' || stageState === 'rolling') && (
-            <>
-              <AppleButton
-                variant="primary"
-                size="md"
-                label=""
-                ariaLabel="Delete saved InfoDice and return to game menu"
-                leadingIcon={<RestartIcon />}
-                disabled={isRestarting}
-                style={{ paddingLeft: '14px', paddingRight: '14px', gap: 0 }}
-                onClick={() => setShowRestartConfirm(true)}
-              />
-              <AppleButton
-                ref={rollAgainRef}
-                variant="primary"
-                size="md"
-                label="Roll again"
-                ariaLabel="Roll the die again"
-                leadingIcon={<DiceIcon />}
-                disabled={isRollAnimating}
-                onClick={triggerRoll}
-              />
-            </>
-          )}
-        </div>
+        {!hideControls && (
+          <div
+            data-role="stage-controls"
+            style={{
+              height: '52px',
+              marginTop: 'clamp(12px, 2vh, 20px)',
+              marginBottom: 'clamp(12px, 2vh, 20px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '10px',
+              flexShrink: 0,
+            }}
+          >
+            {stageState === 'unrolled' && (
+              <>
+                <AppleButton
+                  variant="primary"
+                  size="md"
+                  label=""
+                  ariaLabel="Delete saved InfoDice and return to game menu"
+                  leadingIcon={<RestartIcon />}
+                  disabled={isRestarting}
+                  style={{ paddingLeft: '14px', paddingRight: '14px', gap: 0 }}
+                  onClick={() => setShowRestartConfirm(true)}
+                />
+                <AppleButton
+                  ref={actionBtnRef}
+                  variant="primary"
+                  size="md"
+                  label="Roll"
+                  ariaLabel="Wrap into 3D Die and roll"
+                  leadingIcon={<DiceIcon />}
+                  onClick={startWrapToDie}
+                />
+              </>
+            )}
+            {(stageState === 'die' || stageState === 'rolling') && (
+              <>
+                <AppleButton
+                  variant="primary"
+                  size="md"
+                  label=""
+                  ariaLabel="Delete saved InfoDice and return to game menu"
+                  leadingIcon={<RestartIcon />}
+                  disabled={isRestarting}
+                  style={{ paddingLeft: '14px', paddingRight: '14px', gap: 0 }}
+                  onClick={() => setShowRestartConfirm(true)}
+                />
+                <AppleButton
+                  ref={rollAgainRef}
+                  variant="primary"
+                  size="md"
+                  label="Roll again"
+                  ariaLabel="Roll the die again"
+                  leadingIcon={<DiceIcon />}
+                  disabled={isRollAnimating}
+                  onClick={triggerRoll}
+                />
+              </>
+            )}
+          </div>
+        )}
       </main>
 
       {showRestartConfirm && (

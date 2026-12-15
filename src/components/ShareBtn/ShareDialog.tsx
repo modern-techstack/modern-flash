@@ -47,6 +47,8 @@ import {
   XIcon,
 } from 'react-share';
 
+export type ShareDialogTheme = 'default' | 'budbuddies';
+
 export interface ShareDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -54,6 +56,7 @@ export interface ShareDialogProps {
   title?: string;
   description?: string;
   image?: string;
+  theme?: ShareDialogTheme;
 }
 
 const DEFAULT_TITLE = 'Modern Flash';
@@ -263,7 +266,62 @@ export function ShareDialog({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
   image,
+  theme = 'default',
 }: ShareDialogProps) {
+  const isBudBuddies = theme === 'budbuddies';
+  const palette = isBudBuddies
+    ? {
+        backdrop: 'rgba(17, 6, 23, 0.82)',
+        panelBg: 'linear-gradient(160deg, #2D1538 0%, #1B0B24 100%)',
+        panelBorder: '1px solid rgba(138, 106, 173, 0.35)',
+        headerBg: 'rgba(21, 9, 28, 0.92)',
+        divider: 'rgba(138, 106, 173, 0.24)',
+        surfaceBg: 'rgba(49, 24, 62, 0.78)',
+        surfaceHoverBg: 'rgba(68, 34, 86, 0.95)',
+        surfaceBorder: 'rgba(138, 106, 173, 0.28)',
+        accent: '#FFCB07',
+        accentBorder: 'rgba(255, 203, 7, 0.55)',
+        figureBg: 'rgba(19, 8, 25, 0.72)',
+        previewBg: 'radial-gradient(ellipse at 50% 40%, #472154 0%, #24122D 62%, #130819 100%)',
+        previewBadgeBg: 'rgba(19, 8, 25, 0.84)',
+        previewBadgeBorder: 'rgba(255, 203, 7, 0.32)',
+        previewBadgeText: '#F8ECC3',
+        figcaptionBg: 'rgba(21, 9, 28, 0.92)',
+        headingText: '#F8ECC3',
+        mutedText: '#C4B2D9',
+        bodyText: '#E8DCF5',
+        copyIconBg: 'rgba(24, 10, 32, 0.9)',
+        copiedIconBg: '#8A6AAD',
+        copiedBadgeText: '#FFCB07',
+        copiedBadgeBg: 'rgba(255, 203, 7, 0.16)',
+        copiedBadgeBorder: 'rgba(255, 203, 7, 0.45)',
+      }
+    : {
+        backdrop: 'rgba(2, 6, 23, 0.78)',
+        panelBg: '#213fd4',
+        panelBorder: '1px solid rgba(148, 163, 184, 0.25)',
+        headerBg: 'rgba(15, 23, 42, 0.95)',
+        divider: 'rgba(148, 163, 184, 0.2)',
+        surfaceBg: 'rgba(30, 41, 59, 0.72)',
+        surfaceHoverBg: 'rgba(51, 65, 85, 0.95)',
+        surfaceBorder: 'rgba(148, 163, 184, 0.2)',
+        accent: '#17A1AC',
+        accentBorder: 'rgba(23, 161, 172, 0.55)',
+        figureBg: 'rgba(2, 6, 23, 0.65)',
+        previewBg: '#064e3b',
+        previewBadgeBg: 'rgba(2, 6, 23, 0.78)',
+        previewBadgeBorder: 'rgba(255, 255, 255, 0.14)',
+        previewBadgeText: '#ffffff',
+        figcaptionBg: 'rgba(15, 23, 42, 0.9)',
+        headingText: '#ffffff',
+        mutedText: '#94a3b8',
+        bodyText: '#cbd5e1',
+        copyIconBg: 'rgba(15, 23, 42, 0.85)',
+        copiedIconBg: '#15868F',
+        copiedBadgeText: '#5eead4',
+        copiedBadgeBg: 'rgba(21, 134, 143, 0.25)',
+        copiedBadgeBorder: 'rgba(21, 134, 143, 0.45)',
+      };
   const [copied, setCopied] = useState(false);
   const [showMoreNetworks, setShowMoreNetworks] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
@@ -364,7 +422,7 @@ export function ShareDialog({
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: rgba(2, 6, 23, 0.78);
+          background: ${palette.backdrop};
           backdrop-filter: blur(6px);
           display: flex;
           align-items: center;
@@ -376,9 +434,9 @@ export function ShareDialog({
           width: 100%;
           max-width: 720px;
           max-height: min(88dvh, 720px);
-          background: #213fd4;
-          color: #f8fafc;
-          border: 1px solid rgba(148, 163, 184, 0.25);
+          background: ${palette.panelBg};
+          color: ${palette.headingText};
+          border: ${palette.panelBorder};
           border-radius: 20px;
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
           display: flex;
@@ -400,31 +458,32 @@ export function ShareDialog({
           }
           .pd-share-col-right {
             padding-left: 20px;
-            border-left: 1px solid rgba(148, 163, 184, 0.2);
+            border-left: 1px solid ${palette.divider};
           }
         }
         .pd-share-close-btn {
           min-width: 44px;
           min-height: 44px;
           border-radius: 12px;
-          border: 1px solid rgba(148, 163, 184, 0.25);
-          background: rgba(30, 41, 59, 0.9);
-          color: #e2e8f0;
+          border: 1px solid ${palette.surfaceBorder};
+          background: ${palette.surfaceBg};
+          color: ${palette.bodyText};
           display: inline-flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          transition: background 0.15s ease, color 0.15s ease;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-close-btn:hover {
-          background: rgba(51, 65, 85, 0.95);
+          background: ${palette.surfaceHoverBg};
+          border-color: ${palette.accentBorder};
           color: #ffffff;
         }
         .pd-share-close-btn:focus-visible,
         .pd-share-copy-btn:focus-visible,
         .pd-share-more-btn:focus-visible,
         .pd-share-network-btn:focus-visible {
-          outline: 2px solid #17A1AC;
+          outline: 2px solid ${palette.accent};
           outline-offset: 2px;
         }
         .pd-share-copy-btn {
@@ -435,16 +494,16 @@ export function ShareDialog({
           min-height: 44px;
           padding: 8px 10px;
           border-radius: 12px;
-          border: 1px solid rgba(148, 163, 184, 0.2);
-          background: rgba(30, 41, 59, 0.65);
+          border: 1px solid ${palette.surfaceBorder};
+          background: ${palette.surfaceBg};
           color: inherit;
           text-align: left;
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-copy-btn:hover {
-          background: rgba(30, 41, 59, 0.95);
-          border-color: rgba(23, 161, 172, 0.55);
+          background: ${palette.surfaceHoverBg};
+          border-color: ${palette.accentBorder};
         }
         .pd-share-network-btn {
           display: flex !important;
@@ -463,15 +522,15 @@ export function ShareDialog({
           min-height: 44px;
           padding: 8px 14px;
           border-radius: 12px;
-          background: rgba(30, 41, 59, 0.72);
-          border: 1px solid rgba(148, 163, 184, 0.2);
-          color: #f8fafc;
+          background: ${palette.surfaceBg};
+          border: 1px solid ${palette.surfaceBorder};
+          color: ${palette.headingText};
           cursor: pointer;
           transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-network-row:hover {
-          background: rgba(51, 65, 85, 0.88);
-          border-color: rgba(23, 161, 172, 0.5);
+          background: ${palette.surfaceHoverBg};
+          border-color: ${palette.accentBorder};
         }
         .pd-share-more-btn {
           display: flex;
@@ -481,16 +540,17 @@ export function ShareDialog({
           min-height: 44px;
           padding: 10px 14px;
           border-radius: 12px;
-          border: 1px solid rgba(148, 163, 184, 0.2);
-          background: rgba(30, 41, 59, 0.9);
-          color: #cbd5e1;
+          border: 1px solid ${palette.surfaceBorder};
+          background: ${palette.surfaceBg};
+          color: ${palette.bodyText};
           font-size: 13px;
           font-weight: 700;
           cursor: pointer;
-          transition: background 0.15s ease;
+          transition: background 0.15s ease, border-color 0.15s ease;
         }
         .pd-share-more-btn:hover {
-          background: rgba(51, 65, 85, 0.95);
+          background: ${palette.surfaceHoverBg};
+          border-color: ${palette.accentBorder};
           color: #ffffff;
         }
       `}</style>
@@ -503,14 +563,14 @@ export function ShareDialog({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '14px 20px',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.2)',
-            background: 'rgba(15, 23, 42, 0.95)',
+            borderBottom: `1px solid ${palette.divider}`,
+            background: palette.headerBg,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div
               style={{
-                color: '#ffffff',
+                color: palette.headingText,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -525,7 +585,7 @@ export function ShareDialog({
                 <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
               </svg>
             </div>
-            <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#ffffff' }}>
+            <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: palette.headingText }}>
               Share
             </h2>
           </div>
@@ -552,8 +612,8 @@ export function ShareDialog({
                 margin: 0,
                 borderRadius: '14px',
                 overflow: 'hidden',
-                border: '1px solid rgba(148, 163, 184, 0.25)',
-                background: 'rgba(2, 6, 23, 0.65)',
+                border: `1px solid ${palette.surfaceBorder}`,
+                background: palette.figureBg,
                 display: 'flex',
                 flexDirection: 'column',
               }}
@@ -564,7 +624,7 @@ export function ShareDialog({
                   width: '100%',
                   aspectRatio: '1.91 / 1',
                   overflow: 'hidden',
-                  background: '#064e3b',
+                  background: palette.previewBg,
                 }}
               >
                 <img
@@ -587,13 +647,13 @@ export function ShareDialog({
                     gap: '4px',
                     padding: '3px 8px',
                     borderRadius: '999px',
-                    background: 'rgba(2, 6, 23, 0.78)',
-                    color: '#ffffff',
+                    background: palette.previewBadgeBg,
+                    color: palette.previewBadgeText,
                     fontSize: '10px',
                     fontWeight: 700,
                     letterSpacing: '0.06em',
                     textTransform: 'uppercase',
-                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    border: `1px solid ${palette.previewBadgeBorder}`,
                   }}
                 >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -606,8 +666,8 @@ export function ShareDialog({
               <figcaption
                 style={{
                   padding: '12px 14px',
-                  borderTop: '1px solid rgba(148, 163, 184, 0.2)',
-                  background: 'rgba(15, 23, 42, 0.9)',
+                  borderTop: `1px solid ${palette.divider}`,
+                  background: palette.figcaptionBg,
                 }}
               >
                 <span
@@ -616,17 +676,17 @@ export function ShareDialog({
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em',
-                    color: '#94a3b8',
+                    color: palette.mutedText,
                     display: 'block',
                   }}
                 >
                   {hostname}
                 </span>
-                <p style={{ margin: '3px 0 0', fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
+                <p style={{ margin: '3px 0 0', fontSize: '13px', fontWeight: 700, color: palette.headingText }}>
                   {title}
                 </p>
                 {description && (
-                  <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#cbd5e1', lineHeight: 1.4 }}>
+                  <p style={{ margin: '4px 0 0', fontSize: '11px', color: palette.bodyText, lineHeight: 1.4 }}>
                     {description}
                   </p>
                 )}
@@ -647,7 +707,7 @@ export function ShareDialog({
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  background: copied ? '#15868F' : 'rgba(15, 23, 42, 0.85)',
+                  background: copied ? palette.copiedIconBg : palette.copyIconBg,
                   color: '#ffffff',
                 }}
               >
@@ -664,7 +724,7 @@ export function ShareDialog({
               </div>
               <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: palette.headingText }}>
                     {copied ? 'Link Copied!' : 'Copy Link'}
                   </span>
                   {copied && (
@@ -672,11 +732,11 @@ export function ShareDialog({
                       style={{
                         fontSize: '10px',
                         fontWeight: 800,
-                        color: '#5eead4',
-                        background: 'rgba(21, 134, 143, 0.25)',
+                        color: palette.copiedBadgeText,
+                        background: palette.copiedBadgeBg,
                         padding: '2px 6px',
                         borderRadius: '6px',
-                        border: '1px solid rgba(21, 134, 143, 0.45)',
+                        border: `1px solid ${palette.copiedBadgeBorder}`,
                       }}
                     >
                       Copied
@@ -686,7 +746,7 @@ export function ShareDialog({
                 <span
                   style={{
                     fontSize: '11px',
-                    color: '#94a3b8',
+                    color: palette.mutedText,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
