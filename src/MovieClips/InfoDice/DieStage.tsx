@@ -74,6 +74,7 @@ export interface DieStageProps {
   draggable?: boolean;
   decorative?: boolean;
   cards?: readonly InfoDiceCardItem[];
+  imagePadding?: number;
   onDieClick?: () => void;
   onRollComplete?: (landedCard: InfoDiceCardItem, faceId: CubeFaceId) => void;
 }
@@ -90,6 +91,7 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
       draggable = true,
       decorative = false,
       cards,
+      imagePadding = 8,
       onDieClick,
       onRollComplete,
     },
@@ -487,11 +489,13 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
                       <g transform={face.svgMatrix}>
                         <image
                           href={card.image}
-                          x={8}
-                          y={8}
-                          width={84}
-                          height={84}
-                          preserveAspectRatio="xMidYMid meet"
+                          x={imagePadding}
+                          y={imagePadding}
+                          width={100 - imagePadding * 2}
+                          height={100 - imagePadding * 2}
+                          preserveAspectRatio={
+                            imagePadding === 0 ? 'xMidYMid slice' : 'xMidYMid meet'
+                          }
                         />
                       </g>
                     </g>

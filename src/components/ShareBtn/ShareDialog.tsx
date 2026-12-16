@@ -47,7 +47,7 @@ import {
   XIcon,
 } from 'react-share';
 
-export type ShareDialogTheme = 'default' | 'budbuddies';
+export type ShareDialogTheme = 'default' | 'budbuddies' | 'light';
 
 export interface ShareDialogProps {
   isOpen: boolean;
@@ -269,6 +269,7 @@ export function ShareDialog({
   theme = 'default',
 }: ShareDialogProps) {
   const isBudBuddies = theme === 'budbuddies';
+  const isLight = theme === 'light';
   const palette = isBudBuddies
     ? {
         backdrop: 'rgba(17, 6, 23, 0.82)',
@@ -296,6 +297,33 @@ export function ShareDialog({
         copiedBadgeBg: 'rgba(255, 203, 7, 0.16)',
         copiedBadgeBorder: 'rgba(255, 203, 7, 0.45)',
       }
+    : isLight
+      ? {
+          backdrop: 'rgba(15, 23, 42, 0.42)',
+          panelBg: 'linear-gradient(160deg, #FFFFFF 0%, #F4F6F9 100%)',
+          panelBorder: '1px solid rgba(15, 23, 42, 0.12)',
+          headerBg: 'rgba(255, 255, 255, 0.94)',
+          divider: 'rgba(15, 23, 42, 0.08)',
+          surfaceBg: '#FFFFFF',
+          surfaceHoverBg: '#F1F5F9',
+          surfaceBorder: 'rgba(15, 23, 42, 0.1)',
+          accent: '#0F172A',
+          accentBorder: 'rgba(15, 23, 42, 0.28)',
+          figureBg: '#F8FAFC',
+          previewBg: 'radial-gradient(ellipse at 50% 40%, #FFFFFF 0%, #F4F6F9 65%, #E6ECF4 100%)',
+          previewBadgeBg: 'rgba(255, 255, 255, 0.92)',
+          previewBadgeBorder: 'rgba(15, 23, 42, 0.12)',
+          previewBadgeText: '#0F172A',
+          figcaptionBg: '#FFFFFF',
+          headingText: '#0F172A',
+          mutedText: '#64748B',
+          bodyText: '#334155',
+          copyIconBg: '#F1F5F9',
+          copiedIconBg: '#0F172A',
+          copiedBadgeText: '#065F46',
+          copiedBadgeBg: 'rgba(16, 185, 129, 0.12)',
+          copiedBadgeBorder: 'rgba(16, 185, 129, 0.35)',
+        }
     : {
         backdrop: 'rgba(2, 6, 23, 0.78)',
         panelBg: '#213fd4',
@@ -477,7 +505,7 @@ export function ShareDialog({
         .pd-share-close-btn:hover {
           background: ${palette.surfaceHoverBg};
           border-color: ${palette.accentBorder};
-          color: #ffffff;
+          color: ${palette.headingText};
         }
         .pd-share-close-btn:focus-visible,
         .pd-share-copy-btn:focus-visible,
@@ -551,7 +579,7 @@ export function ShareDialog({
         .pd-share-more-btn:hover {
           background: ${palette.surfaceHoverBg};
           border-color: ${palette.accentBorder};
-          color: #ffffff;
+          color: ${palette.headingText};
         }
       `}</style>
 

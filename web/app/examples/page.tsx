@@ -24,34 +24,39 @@ export default async function ExamplesPage() {
     publishedRoutes = [];
   }
 
+  const routesToRender = publishedRoutes.filter((route) => route.slug !== 'sharpies');
+
   return (
     <SectionBand
       id="routes"
       variant="light"
       eyebrow="Examples"
     >
-      {publishedRoutes.length === 0 ? (
-        <p style={{ margin: 0, color: 'rgba(255, 255, 255, 0.86)' }}>
-          No published routes yet.
-        </p>
-      ) : (
-        <CardGrid columns={3}>
-          {publishedRoutes.map((route) => {
-            const cardImageSrc = resolveRouteFeaturedImage(route, 'dark');
-            return (
-              <Card
-                key={route.id}
-                title={route.title}
-                href={`/${route.slug}`}
-                excerpt={route.excerpt || undefined}
-                badge={route.category || undefined}
-                imageSrc={isRenderableImageSrc(cardImageSrc) ? cardImageSrc : undefined}
-                imageAlt={route.featuredImageAlt || route.title}
-              />
-            );
-          })}
-        </CardGrid>
-      )}
+      <CardGrid columns={3}>
+        <Card
+          key="sharpies"
+          title="Sharpies Top Trumps"
+          href="/sharpies"
+          excerpt="Interactive 3D Sharpies Top Trumps built with Modern Flash."
+          badge="MovieClip"
+          imageSrc="/sharpies-og.png"
+          imageAlt="Sharpies Top Trumps"
+        />
+        {routesToRender.map((route) => {
+          const cardImageSrc = resolveRouteFeaturedImage(route, 'dark');
+          return (
+            <Card
+              key={route.id}
+              title={route.title}
+              href={`/${route.slug}`}
+              excerpt={route.excerpt || undefined}
+              badge={route.category || undefined}
+              imageSrc={isRenderableImageSrc(cardImageSrc) ? cardImageSrc : undefined}
+              imageAlt={route.featuredImageAlt || route.title}
+            />
+          );
+        })}
+      </CardGrid>
     </SectionBand>
   );
 }

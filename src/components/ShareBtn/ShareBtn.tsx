@@ -106,11 +106,21 @@ export const ShareBtn = forwardRef<HTMLButtonElement, ShareBtnProps>(function Sh
     minHeight: currentSize.dimension,
     padding: 0,
     borderRadius: '9999px',
-    border: isHighlighted ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid transparent',
-    backgroundColor: isHighlighted ? '#000000' : 'transparent',
-    color: isHighlighted ? '#FFFFFF' : restColor,
+    border: isHighlighted
+      ? tone === 'dark'
+        ? '1px solid rgba(15, 23, 42, 0.14)'
+        : '1px solid rgba(255, 255, 255, 0.18)'
+      : '1px solid transparent',
+    backgroundColor: isHighlighted
+      ? tone === 'dark'
+        ? '#FFFFFF'
+        : '#000000'
+      : 'transparent',
+    color: isHighlighted ? (tone === 'dark' ? '#0F172A' : '#FFFFFF') : restColor,
     boxShadow: isHighlighted
-      ? '0 4px 16px rgba(0, 0, 0, 0.45)'
+      ? tone === 'dark'
+        ? '0 8px 20px rgba(15, 23, 42, 0.12)'
+        : '0 4px 16px rgba(0, 0, 0, 0.45)'
       : 'none',
     transform: isActive ? 'scale(0.97)' : isHighlighted ? 'scale(1.02)' : 'scale(1)',
     transition:

@@ -36,7 +36,11 @@ export function WebThemeShell({ children }: { children: ReactNode }) {
     };
   }, [isLocal]);
 
-  if (pathname?.startsWith('/studio') || pathname?.startsWith('/budbuddies')) {
+  if (
+    pathname?.startsWith('/studio') ||
+    pathname?.startsWith('/budbuddies') ||
+    pathname?.startsWith('/sharpies')
+  ) {
     return <>{children}</>;
   }
 

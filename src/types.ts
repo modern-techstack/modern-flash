@@ -94,7 +94,9 @@ export type BuiltinMovie =
   | 'info-dice'
   | 'InfoDice'
   | 'budbuddies'
-  | 'BudBuddies';
+  | 'BudBuddies'
+  | 'sharpies'
+  | 'Sharpies';
 
 export type { StarFighterProps, StarFighterProps as MacromediaProps } from './MovieClips/StarFighter';
 export type { FlashStoryProps } from './MovieClips/FlashStory';
@@ -127,6 +129,7 @@ export type {
   InfoDiceState,
 } from './MovieClips/InfoDice';
 export type { BudBuddiesProps, BudBuddiesMode } from './MovieClips/BudBuddies';
+export type { SharpiesProps, SharpiesMode } from './MovieClips/Sharpies';
 export type { HomeBtnProps } from './components/HomeBtn';
 
 /**
