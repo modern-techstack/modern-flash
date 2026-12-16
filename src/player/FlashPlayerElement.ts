@@ -393,6 +393,14 @@ export class FlashPlayerElement extends HTMLElement {
     this.destroyActiveMovie();
     this.showLoading(true);
     this.dispatchCustomEvent('flash:loading', { src, movieId });
+    const loadStarted = performance.now();
+    const telemetry = (window as unknown as {
+      __MTS_TELEMETRY_CLIENT__?: {
+        track?: (name: string, props?: Record<string, string | number | boolean | null>) => void;
+        trackVital?: (metric: 'SWF_LOAD_MS', value: number) => void;
+        trackError?: (err: unknown, source?: 'flash') => void;
+      };
+    }).__MTS_TELEMETRY_CLIENT__;
 
     try {
       let definition: FlashMovieDefinition | undefined;
@@ -422,10 +430,17 @@ export class FlashPlayerElement extends HTMLElement {
         manifest: definition.manifest,
         scaleMode: this.getAttribute('scale-mode') || 'showAll',
       });
+      const loadMs = Math.round(performance.now() - loadStarted);
+      telemetry?.track?.('swf_load', {
+        movieId: definition.manifest?.id ?? movieId ?? 'unknown',
+        loadMs,
+      });
+      telemetry?.trackVital?.('SWF_LOAD_MS', loadMs);
     } catch (err) {
       this.showLoading(false);
       this.renderError((err as Error).message);
       this.dispatchCustomEvent('flash:error', { error: err });
+      telemetry?.trackError?.(err, 'flash');
     }
   }
 

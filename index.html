@@ -26,5 +26,11 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/vite/main.tsx"></script>
+    <script
+      src="/telemetry.min.js"
+      data-property="modern-flash"
+      data-ingest-url="https://us-central1-goldlabel-pr0.cloudfunctions.net/ingestTelemetry"
+      defer
+    ></script>
   </body>
 </html>

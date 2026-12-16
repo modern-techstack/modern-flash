@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { EB_Garamond, IBM_Plex_Mono, Inter } from 'next/font/google';
 import '@modern-techstack/theme-mpw/styles.css';
@@ -54,6 +55,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body>
         <WebThemeShell>{children}</WebThemeShell>
+        <Script
+          src="/telemetry.min.js"
+          data-property="modern-flash"
+          data-ingest-url={
+            process.env.NEXT_PUBLIC_TELEMETRY_INGEST_URL ||
+            'https://us-central1-goldlabel-pr0.cloudfunctions.net/ingestTelemetry'
+          }
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
