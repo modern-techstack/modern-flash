@@ -71,6 +71,7 @@ export interface DieStageProps {
   speed?: number;
   size?: number | string;
   interactive?: boolean;
+  draggable?: boolean;
   decorative?: boolean;
   cards?: readonly InfoDiceCardItem[];
   onDieClick?: () => void;
@@ -86,6 +87,7 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
       speed = 1,
       size = 'min(340px, 72vw, 56dvh)',
       interactive = true,
+      draggable = true,
       decorative = false,
       cards,
       onDieClick,
@@ -332,7 +334,9 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
         lastY: event.clientY,
         moved: false,
       };
-      event.currentTarget.setPointerCapture(event.pointerId);
+      if (draggable) {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }
     };
 
     const handlePointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
@@ -415,14 +419,20 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
             : `3D Die showing ${DIE_FACE_PIPS[frontFaceId]} (${frontCard.title}). Click to open info panel.`
         }
         onPointerDown={interactive ? handlePointerDown : undefined}
-        onPointerMove={interactive ? handlePointerMove : undefined}
+        onPointerMove={interactive && draggable ? handlePointerMove : undefined}
         onPointerUp={interactive ? handlePointerUp : undefined}
         onPointerCancel={interactive ? handlePointerUp : undefined}
         style={{
           width: size,
           height: size,
-          touchAction: interactive ? 'none' : 'auto',
-          cursor: interactive ? (onDieClick ? 'pointer' : 'grab') : 'inherit',
+          touchAction: interactive && draggable ? 'none' : 'auto',
+          cursor: interactive
+            ? onDieClick
+              ? 'pointer'
+              : draggable
+                ? 'grab'
+                : 'default'
+            : 'inherit',
           pointerEvents: interactive ? 'auto' : 'none',
           overflow: 'visible',
           userSelect: 'none',

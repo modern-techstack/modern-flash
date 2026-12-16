@@ -760,6 +760,42 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
         .budbuddies-aura {
           animation: budbuddies-aura-breathe 5.5s ease-in-out infinite;
         }
+        .budbuddies-panel-btn,
+        .budbuddies-cta-btn,
+        .budbuddies-nav-btn {
+          transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 180ms ease,
+            border-color 180ms ease,
+            background 180ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .budbuddies-panel-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 203, 7, 0.58) !important;
+            background: linear-gradient(155deg, rgba(64, 32, 80, 0.94) 0%, rgba(33, 15, 44, 0.96) 100%) !important;
+            box-shadow: 0 20px 44px rgba(10, 4, 14, 0.72), 0 0 0 1px rgba(255, 203, 7, 0.22) !important;
+          }
+          .budbuddies-cta-btn:hover {
+            transform: translateY(-2px);
+            background: #FFD633 !important;
+            box-shadow: 0 10px 24px rgba(255, 203, 7, 0.44) !important;
+          }
+          .budbuddies-nav-btn:hover {
+            transform: scale(1.07);
+            border-color: rgba(255, 203, 7, 0.58) !important;
+            background: rgba(66, 33, 84, 0.9) !important;
+            box-shadow: 0 10px 24px rgba(10, 4, 14, 0.6) !important;
+          }
+        }
+        .budbuddies-panel-btn:active {
+          transform: translateY(0) scale(0.99);
+        }
+        .budbuddies-cta-btn:active {
+          transform: translateY(0) scale(0.98);
+        }
+        .budbuddies-nav-btn:active {
+          transform: scale(0.96);
+        }
       `}</style>
 
       {/* Twinkling Christmas starlight sky */}
@@ -1008,6 +1044,7 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
         {!isRollAnimating && (
           <button
             type="button"
+            className="budbuddies-nav-btn"
             aria-label="Previous product"
             title="Previous product"
             onClick={() => stepProduct(-1)}
@@ -1047,6 +1084,7 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
           ref={dieRef}
           mode="dark"
           autoSpin={false}
+          draggable={false}
           isRolling={isRollAnimating}
           speed={speed}
           size="clamp(185px, 32dvh, 290px)"
@@ -1057,6 +1095,7 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
         {!isRollAnimating && (
           <button
             type="button"
+            className="budbuddies-nav-btn"
             aria-label="Next product"
             title="Next product"
             onClick={() => stepProduct(1)}
@@ -1101,12 +1140,14 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
           zIndex: 4,
           flexShrink: 0,
           width: '100%',
-          maxWidth: 'min(480px, 92vw)',
-          height: 'clamp(220px, 30dvh, 270px)',
+          maxWidth: 'min(400px, 86vw)',
+          height: 'clamp(248px, 34dvh, 312px)',
+          marginTop: 'clamp(-32px, -4.2vh, -16px)',
+          marginBottom: 'clamp(12px, 2.2vh, 22px)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'flex-end',
+          justifyContent: 'center',
           gap: 'clamp(10px, 1.8vh, 16px)',
           boxSizing: 'border-box',
         }}
@@ -1117,14 +1158,16 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
             minHeight: 0,
             width: '100%',
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             justifyContent: 'center',
           }}
         >
           <div
             ref={cardRef}
+            className={isRollAnimating ? undefined : 'budbuddies-panel-btn'}
             style={{
               width: '100%',
+              minHeight: isRollAnimating ? 0 : 'clamp(170px, 23dvh, 220px)',
               maxHeight: '100%',
               overflow: 'hidden',
               background: isRollAnimating
@@ -1136,24 +1179,37 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
                 ? '1px solid transparent'
                 : '1px solid rgba(138, 106, 173, 0.36)',
               borderRadius: '18px',
-              padding: isRollAnimating
-                ? 0
-                : 'clamp(14px, 2.2vh, 20px) clamp(16px, 3vw, 24px)',
+              padding: 0,
               boxShadow: isRollAnimating ? 'none' : '0 16px 36px rgba(10, 4, 14, 0.55)',
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'stretch',
+              alignItems: 'center',
+              justifyContent: 'center',
               boxSizing: 'border-box',
             }}
           >
           {!isRollAnimating && (
-            <div
+            <a
+              href={activeProduct.ctaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${activeProduct.title} - ${activeProduct.ctaLabel}`}
               style={{
+                width: '100%',
+                minHeight: 'clamp(170px, 23dvh, 220px)',
                 minWidth: 0,
+                padding: 'clamp(16px, 2.5vh, 24px) clamp(16px, 3vw, 24px)',
+                boxSizing: 'border-box',
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
                 gap: 'clamp(6px, 1.2vh, 12px)',
+                textDecoration: 'none',
+                color: 'inherit',
+                cursor: 'pointer',
               }}
             >
           <div
@@ -1163,31 +1219,16 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
               color: '#F8ECC3',
               lineHeight: 1.25,
               display: '-webkit-box',
-              WebkitLineClamp: 2,
+              WebkitLineClamp: 3,
               WebkitBoxOrient: 'vertical',
               overflow: 'hidden',
             }}
           >
             {activeProduct.title}
           </div>
-          <span
-            style={{
-              alignSelf: 'flex-start',
-              fontSize: '10px',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#FFCB07',
-              background: 'rgba(255, 203, 7, 0.14)',
-              border: '1px solid rgba(255, 203, 7, 0.35)',
-              borderRadius: '999px',
-              padding: '2px 8px',
-            }}
-          >
-            {activeProduct.wLabel}
-          </span>
           <div
             style={{
+              width: '100%',
               fontSize: 'clamp(11px, 1.4vw, 12px)',
               color: '#C4B2D9',
               whiteSpace: 'nowrap',
@@ -1203,21 +1244,46 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
               color: '#D9CBE8',
               lineHeight: 1.38,
               display: '-webkit-box',
-              WebkitLineClamp: 2,
+              WebkitLineClamp: 3,
               WebkitBoxOrient: 'vertical',
               overflow: 'hidden',
             }}
           >
             {activeProduct.body}
           </div>
-            </div>
+            </a>
           )}
           </div>
         </div>
 
         {!isRollAnimating && (
-          <a
-            href={activeProduct.ctaUrl}
+          <div
+            style={{
+              flexShrink: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '8px',
+            }}
+          >
+            <span
+              style={{
+                fontSize: '10px',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#FFCB07',
+                background: 'rgba(255, 203, 7, 0.14)',
+                border: '1px solid rgba(255, 203, 7, 0.35)',
+                borderRadius: '999px',
+                padding: '2px 8px',
+              }}
+            >
+              {activeProduct.wLabel}
+            </span>
+            <a
+              className="budbuddies-cta-btn"
+              href={activeProduct.ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -1253,6 +1319,7 @@ const BudBuddiesInner: FC<BudBuddiesInnerProps> = ({
               <path d="M7 7h10v10" />
             </svg>
           </a>
+          </div>
         )}
       </div>
 
