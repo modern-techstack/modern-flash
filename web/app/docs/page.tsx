@@ -11,7 +11,27 @@ const docSections = [
   {
     title: 'Basics',
     href: '/docs/basics',
-    description: 'Top-level overview of the Stage, MovieClips, timelines, and Studio.',
+    description: 'Core concepts: the Stage, MovieClips, ActionScript timelines, and Studio.',
+  },
+  {
+    title: 'Player & Compilation',
+    href: '/docs/player',
+    description: 'The <flash-player> Web Component, .swf.js compilation pipeline, and GSAP sproing physics.',
+  },
+  {
+    title: 'Integration',
+    href: '/docs/integration',
+    description: 'Using Modern Flash in React, Next.js, WordPress, plain HTML, and pre-built Docker images.',
+  },
+  {
+    title: 'Web App & Architecture',
+    href: '/docs/architecture',
+    description: 'Next.js 15 App Router showcase, SSG with on-demand revalidation, Firebase Auth, and hybrid packaging.',
+  },
+  {
+    title: 'Operations & Systems',
+    href: '/docs/systems',
+    description: 'Local Docker harness, Google Cloud VM deployment, and the agentic control surface.',
   },
   {
     title: 'Flash Through the Ages',

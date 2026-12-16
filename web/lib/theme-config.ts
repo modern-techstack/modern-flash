@@ -34,7 +34,6 @@ export const siteConfig: ThemeSiteConfig = {
   ),
   navItems: [
     { label: 'Examples', href: '/examples' },
-    { label: 'Studio', href: '/studio' },
     { label: 'Docs', href: '/docs' },
   ],
   footerColumns: [

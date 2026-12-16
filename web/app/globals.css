@@ -184,7 +184,7 @@ a.mpw-hero-showcase:focus-visible {
   color: var(--mpw-color-blueberry-1);
 }
 
-#studio .mpw-section-title {
+#docs .mpw-section-title {
   font-size: clamp(2.75rem, 5.2vw, 4.375rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -199,6 +199,18 @@ a.mpw-hero-showcase:focus-visible {
 .mpw-section--reversed .mpw-btn--primary:focus-visible {
   background-color: var(--mpw-color-deep-blueberry);
   color: var(--mpw-color-white);
+}
+
+.mpw-section--reversed .mpw-btn--outline-dark {
+  color: var(--mpw-color-blueberry-1);
+  border-color: var(--mpw-color-blueberry-1);
+}
+
+.mpw-section--reversed .mpw-btn--outline-dark:hover,
+.mpw-section--reversed .mpw-btn--outline-dark:focus-visible {
+  background-color: var(--mpw-color-blueberry-1);
+  color: var(--mpw-color-white);
+  border-color: var(--mpw-color-blueberry-1);
 }
 
 .mpw-studio-card {

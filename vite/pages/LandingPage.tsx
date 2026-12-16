@@ -77,7 +77,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
         width: '100vw',
         height: '100vh',
         overflow: 'hidden',
-        backgroundColor: '#3858E9',
+        backgroundColor: '#000000',
         color: '#f8fafc',
         boxSizing: 'border-box',
         userSelect: 'none',

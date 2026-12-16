@@ -1,2 +1,2 @@
 export { ShareBtn, ShareIcon, default, type ShareBtnProps } from './ShareBtn';
-export { ShareDialog, type ShareDialogProps } from './ShareDialog';
+export { ShareDialog, type ShareDialogProps, type ShareDialogTheme } from './ShareDialog';

@@ -131,7 +131,7 @@ export function StudioWorkbench({ initialMovie = DEFAULT_STUDIO_MOVIE }: StudioW
   const webComponentEmbed = `<flash-player src="${getSwfMovieSrc(movieEntry.slug)}" loop="${loop}" autoplay="true"></flash-player>`;
   const wpEmbed = `[modern_flash movie="${movieEntry.slug}" width="100%" height="480px" speed="${speed}" loop="${loop}" autoplay="true"]`;
 
-  const stageBg = theme === 'dark' ? '#0b1020' : '#f1f5f9';
+  const stageBg = theme === 'dark' ? '#000000' : '#f1f5f9';
   const stageFg = theme === 'dark' ? '#f8fafc' : '#0f172a';
 
   return (

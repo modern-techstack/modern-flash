@@ -5,7 +5,7 @@ import {
   type MouseEvent,
 } from 'react';
 import { playSound } from '../../Sound';
-import { ShareDialog } from './ShareDialog';
+import { ShareDialog, type ShareDialogTheme } from './ShareDialog';
 
 export interface ShareBtnProps {
   /** Button sizing geometry ('sm' | 'md' | 'lg' | 'fat'). Default: 'md'. */
@@ -32,6 +32,8 @@ export interface ShareBtnProps {
   image?: string;
   /** Icon colour tone on rest state ('light' for dark backdrops, 'dark' for light backdrops). Default: 'light'. */
   tone?: 'light' | 'dark';
+  /** Visual theme passed to built-in ShareDialog. */
+  dialogTheme?: ShareDialogTheme;
 }
 
 export function ShareIcon({ size = 20 }: { size?: number }) {
@@ -80,6 +82,7 @@ export const ShareBtn = forwardRef<HTMLButtonElement, ShareBtnProps>(function Sh
     description,
     image,
     tone = 'light',
+    dialogTheme = 'default',
   },
   ref
 ) {
@@ -182,6 +185,7 @@ export const ShareBtn = forwardRef<HTMLButtonElement, ShareBtnProps>(function Sh
           title={title}
           description={description}
           image={image}
+          theme={dialogTheme}
         />
       )}
     </>

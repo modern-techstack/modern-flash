@@ -60,6 +60,7 @@ interface EngineState extends Rotation3D {
 
 export interface DieStageHandle {
   roll: () => void;
+  rollToFace: (targetFace: CubeFaceId, direction?: 1 | -1) => void;
   getFrontCard: () => InfoDiceCardItem;
 }
 
@@ -70,6 +71,7 @@ export interface DieStageProps {
   speed?: number;
   size?: number | string;
   interactive?: boolean;
+  draggable?: boolean;
   decorative?: boolean;
   cards?: readonly InfoDiceCardItem[];
   onDieClick?: () => void;
@@ -85,6 +87,7 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
       speed = 1,
       size = 'min(340px, 72vw, 56dvh)',
       interactive = true,
+      draggable = true,
       decorative = false,
       cards,
       onDieClick,
@@ -179,100 +182,140 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
       };
     }, [autoSpin, isRolling, speed, syncRender]);
 
-    // Roll to a random face and settle cleanly
-    const executeRoll = useCallback(() => {
-      rollTlRef.current?.kill();
+    const animateToFace = useCallback(
+      (
+        targetFace: CubeFaceId,
+        options?: {
+          turnsX?: number;
+          turnsY?: number;
+          turnsZ?: number;
+          dirX?: 1 | -1;
+          dirY?: 1 | -1;
+          duration?: number;
+          liftY?: number;
+          scale?: number;
+        },
+      ) => {
+        rollTlRef.current?.kill();
 
-      const targetFace =
-        FACE_ORDER[Math.floor(Math.random() * FACE_ORDER.length)];
-      const targetRot = FACE_TARGET_ROTATIONS[targetFace];
-      const landedCard = faceCards[targetFace];
+        const targetRot = FACE_TARGET_ROTATIONS[targetFace];
+        const landedCard = faceCards[targetFace];
 
-      if (prefersReducedMotion()) {
-        engineRef.current.rx = targetRot.rx;
-        engineRef.current.ry = targetRot.ry;
-        engineRef.current.rz = targetRot.rz;
-        engineRef.current.liftY = 0;
-        engineRef.current.scale = 1;
-        syncRender();
-        onRollComplete?.(landedCard, targetFace);
-        return;
-      }
-
-      const state = engineRef.current;
-      const turnsX = (Math.floor(Math.random() * 2) + 3) * 360;
-      const turnsY = (Math.floor(Math.random() * 2) + 3) * 360;
-      const dirX = Math.random() > 0.5 ? 1 : -1;
-      const dirY = Math.random() > 0.5 ? 1 : -1;
-
-      const nearestAngle = (current: number, target: number, turns: number, dir: number) => {
-        const mod = ((current % 360) + 360) % 360;
-        const targetMod = ((target % 360) + 360) % 360;
-        const delta = targetMod - mod;
-        return current + delta + turns * dir;
-      };
-
-      const endRx = nearestAngle(state.rx, targetRot.rx, turnsX, dirX);
-      const endRy = nearestAngle(state.ry, targetRot.ry, turnsY, dirY);
-      const endRz = nearestAngle(state.rz, targetRot.rz, 360, dirX);
-
-      const dur = 1.85 / Math.max(0.25, speed);
-
-      const tl = gsap.timeline({
-        onUpdate: syncRender,
-        onComplete: () => {
-          state.rx = targetRot.rx;
-          state.ry = targetRot.ry;
-          state.rz = targetRot.rz;
-          state.liftY = 0;
-          state.scale = 1;
+        if (prefersReducedMotion()) {
+          engineRef.current.rx = targetRot.rx;
+          engineRef.current.ry = targetRot.ry;
+          engineRef.current.rz = targetRot.rz;
+          engineRef.current.liftY = 0;
+          engineRef.current.scale = 1;
           syncRender();
           onRollComplete?.(landedCard, targetFace);
-        },
-      });
+          return;
+        }
 
-      tl.to(
-        state,
-        {
-          liftY: -28,
-          scale: 1.08,
-          duration: dur * 0.35,
-          ease: 'power2.out',
-        },
-        0,
-      )
-        .to(
-          state,
-          {
-            liftY: 0,
-            scale: 1,
-            duration: dur * 0.65,
-            ease: 'bounce.out',
+        const state = engineRef.current;
+        const dirX = options?.dirX ?? (Math.random() > 0.5 ? 1 : -1);
+        const dirY = options?.dirY ?? (Math.random() > 0.5 ? 1 : -1);
+        const turnsX = options?.turnsX ?? (Math.floor(Math.random() * 2) + 3) * 360;
+        const turnsY = options?.turnsY ?? (Math.floor(Math.random() * 2) + 3) * 360;
+        const turnsZ = options?.turnsZ ?? 360;
+
+        const nearestAngle = (current: number, target: number, turns: number, dir: number) => {
+          const mod = ((current % 360) + 360) % 360;
+          const targetMod = ((target % 360) + 360) % 360;
+          const delta = targetMod - mod;
+          return current + delta + turns * dir;
+        };
+
+        const endRx = nearestAngle(state.rx, targetRot.rx, turnsX, dirX);
+        const endRy = nearestAngle(state.ry, targetRot.ry, turnsY, dirY);
+        const endRz = nearestAngle(state.rz, targetRot.rz, turnsZ, dirX);
+
+        const dur = (options?.duration ?? 1.85) / Math.max(0.25, speed);
+        const liftY = options?.liftY ?? -28;
+        const peakScale = options?.scale ?? 1.08;
+
+        const tl = gsap.timeline({
+          onUpdate: syncRender,
+          onComplete: () => {
+            state.rx = targetRot.rx;
+            state.ry = targetRot.ry;
+            state.rz = targetRot.rz;
+            state.liftY = 0;
+            state.scale = 1;
+            syncRender();
+            onRollComplete?.(landedCard, targetFace);
           },
-          dur * 0.35,
-        )
-        .to(
+        });
+
+        tl.to(
           state,
           {
-            rx: endRx,
-            ry: endRy,
-            rz: endRz,
-            duration: dur,
-            ease: 'power3.out',
+            liftY,
+            scale: peakScale,
+            duration: dur * 0.35,
+            ease: 'power2.out',
           },
           0,
-        );
+        )
+          .to(
+            state,
+            {
+              liftY: 0,
+              scale: 1,
+              duration: dur * 0.65,
+              ease: 'bounce.out',
+            },
+            dur * 0.35,
+          )
+          .to(
+            state,
+            {
+              rx: endRx,
+              ry: endRy,
+              rz: endRz,
+              duration: dur,
+              ease: 'power3.out',
+            },
+            0,
+          );
 
-      rollTlRef.current = tl;
-    }, [faceCards, onRollComplete, speed, syncRender]);
+        rollTlRef.current = tl;
+      },
+      [faceCards, onRollComplete, speed, syncRender],
+    );
+
+    // Roll to a random face and settle cleanly
+    const executeRoll = useCallback(() => {
+      const targetFace =
+        FACE_ORDER[Math.floor(Math.random() * FACE_ORDER.length)];
+      animateToFace(targetFace);
+    }, [animateToFace]);
+
+    // Flip directly to a specific face (used by prev/next step buttons)
+    const rollToFace = useCallback(
+      (targetFace: CubeFaceId, direction: 1 | -1 = 1) => {
+        animateToFace(targetFace, {
+          turnsX: 0,
+          turnsY: 360,
+          turnsZ: 0,
+          dirX: direction,
+          dirY: direction,
+          duration: 0.72,
+          liftY: -16,
+          scale: 1.05,
+        });
+      },
+      [animateToFace],
+    );
 
     useImperativeHandle(
       ref,
       () => ({
         roll: executeRoll,
+        rollToFace,
         getFrontCard: () => faceCards[getFrontMostFace(engineRef.current)],
       }),
-      [executeRoll, faceCards],
+      [executeRoll, rollToFace, faceCards],
     );
 
     useEffect(() => {
@@ -291,7 +334,9 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
         lastY: event.clientY,
         moved: false,
       };
-      event.currentTarget.setPointerCapture(event.pointerId);
+      if (draggable) {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }
     };
 
     const handlePointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
@@ -374,14 +419,20 @@ export const DieStage = forwardRef<DieStageHandle, DieStageProps>(
             : `3D Die showing ${DIE_FACE_PIPS[frontFaceId]} (${frontCard.title}). Click to open info panel.`
         }
         onPointerDown={interactive ? handlePointerDown : undefined}
-        onPointerMove={interactive ? handlePointerMove : undefined}
+        onPointerMove={interactive && draggable ? handlePointerMove : undefined}
         onPointerUp={interactive ? handlePointerUp : undefined}
         onPointerCancel={interactive ? handlePointerUp : undefined}
         style={{
           width: size,
           height: size,
-          touchAction: interactive ? 'none' : 'auto',
-          cursor: interactive ? (onDieClick ? 'pointer' : 'grab') : 'inherit',
+          touchAction: interactive && draggable ? 'none' : 'auto',
+          cursor: interactive
+            ? onDieClick
+              ? 'pointer'
+              : draggable
+                ? 'grab'
+                : 'default'
+            : 'inherit',
           pointerEvents: interactive ? 'auto' : 'none',
           overflow: 'visible',
           userSelect: 'none',
