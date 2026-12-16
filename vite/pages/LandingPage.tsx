@@ -290,6 +290,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
                 { id: 'three-d-dice', label: '3D Dice 🎲' },
                 { id: 'info-dice', label: 'InfoDice 🎲' },
                 { id: 'budbuddies', label: 'BudBuddies 🎄' },
+                { id: 'sharpies', label: 'Sharpies 🖊️' },
               ].map((m) => (
                 <button
                   key={m.id}

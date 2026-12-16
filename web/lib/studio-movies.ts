@@ -194,6 +194,14 @@ export const STUDIO_MOVIES: StudioMovieEntry[] = [
     defaultLoop: true,
     hasSwfBuild: true,
   },
+  {
+    slug: 'sharpies',
+    title: 'Sharpies',
+    category: 'Work In Progress',
+    description: 'Interactive Sharpies stage experience.',
+    defaultLoop: true,
+    hasSwfBuild: false,
+  },
 ];
 
 export const DEFAULT_STUDIO_MOVIE =

@@ -21,4 +21,5 @@ export * from './GPXRoute';
 export * from './ThreeDDice';
 export * from './InfoDice';
 export * from './BudBuddies';
+export * from './Sharpies';
 

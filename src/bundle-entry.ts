@@ -19,6 +19,7 @@ import { GPXRoute } from './MovieClips/GPXRoute';
 import { ThreeDDice } from './MovieClips/ThreeDDice';
 import { InfoDice } from './MovieClips/InfoDice';
 import { BudBuddies } from './MovieClips/BudBuddies';
+import { Sharpies } from './MovieClips/Sharpies';
 import { HomeBtn } from './components/HomeBtn';
 import { soundManager, FlashSound, playSound, stopAllSounds, SOUND_MANIFEST, SOUND_CATALOG } from './Sound';
 import { themes, getTheme, appleTheme, AppleButton } from './themes';
@@ -113,6 +114,7 @@ if (typeof window !== 'undefined') {
     ThreeDDice,
     InfoDice,
     BudBuddies,
+    Sharpies,
     HomeBtn,
     parsePrompt,
     actionScripts,
@@ -153,6 +155,7 @@ export {
   ThreeDDice,
   InfoDice,
   BudBuddies,
+  Sharpies,
   HomeBtn,
   parsePrompt,
   actionScripts,
