@@ -22,4 +22,5 @@ export * from './ThreeDDice';
 export * from './InfoDice';
 export * from './BudBuddies';
 export * from './Sharpies';
+export * from './Solvx';
 

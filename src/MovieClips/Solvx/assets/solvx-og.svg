@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glowA" cx="24%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#060A14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="80%" cy="74%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#060A14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#060A14"/>
+  <rect width="1200" height="630" fill="url(#glowA)"/>
+  <rect width="1200" height="630" fill="url(#glowB)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#1E293B" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+
+  <!-- Left 3D isometric InfoDice illustration -->
+  <g transform="translate(270, 315)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="175" rx="135" ry="26" fill="#000000" opacity="0.55"/>
+
+    <!-- Top face -->
+    <polygon points="0,-162 142,-82 0,-2 -142,-82" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <g transform="translate(0,-82) scale(1,0.58) rotate(-45)">
+      <rect x="-46" y="-26" width="92" height="22" rx="11" fill="#EDE9FE"/>
+      <text x="0" y="-11" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" fill="#5B21B6">TOP 5 STORIES</text>
+      <text x="0" y="24" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="30" font-weight="900" fill="#0F172A">solv<tspan fill="#7C3AED">X</tspan></text>
+    </g>
+
+    <!-- Left face -->
+    <polygon points="-142,-82 0,-2 0,158 -142,78" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+    <g transform="translate(-71,38) skewY(29)">
+      <circle cx="-36" cy="-46" r="14" fill="#E11D48"/>
+      <text x="-36" y="-41" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">#1</text>
+      <rect x="-14" y="-58" width="66" height="22" rx="11" fill="#FFE4E6"/>
+      <text x="19" y="-43" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="800" fill="#9F1239">INCIDENT</text>
+      <text x="0" y="8" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="900" fill="#0F172A">Deepseek</text>
+      <text x="0" y="42" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" fill="#475569">The Decoder</text>
+    </g>
+
+    <!-- Right face -->
+    <polygon points="0,-2 142,-82 142,78 0,158" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="3"/>
+    <g transform="translate(71,38) skewY(-29)">
+      <circle cx="-36" cy="-46" r="14" fill="#0284C7"/>
+      <text x="-36" y="-41" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">#3</text>
+      <rect x="-14" y="-58" width="66" height="22" rx="11" fill="#E0F2FE"/>
+      <text x="19" y="-43" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="800" fill="#075985">LAUNCH</text>
+      <text x="0" y="8" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="900" fill="#0F172A">Muse</text>
+      <text x="0" y="42" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" fill="#475569">The Verge AI</text>
+    </g>
+  </g>
+
+  <!-- Right editorial panel -->
+  <g transform="translate(500, 120)">
+    <rect x="0" y="0" width="620" height="390" rx="24" fill="url(#cardGrad)" stroke="#334155" stroke-width="2"/>
+    <rect x="0" y="0" width="8" height="390" rx="4" fill="#38BDF8"/>
+
+    <rect x="44" y="44" width="186" height="32" rx="16" fill="#075985"/>
+    <text x="137" y="65" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#E0F2FE">MODERN FLASH</text>
+
+    <text x="44" y="150" font-family="system-ui,-apple-system,sans-serif" font-size="64" font-weight="900" letter-spacing="-1.5" fill="#F8FAFC">solv<tspan fill="#38BDF8">X</tspan></text>
+    <text x="44" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="700" fill="#94A3B8">AI Briefing InfoDice</text>
+
+    <text x="44" y="256" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">Daily top 5 AI stories for business,</text>
+    <text x="44" y="286" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">live from solvx.uk on a 3D projected die.</text>
+
+    <rect x="44" y="324" width="220" height="34" rx="17" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="154" y="346" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" fill="#38BDF8">modern-flash.pro/solvx</text>
+  </g>
+</svg>

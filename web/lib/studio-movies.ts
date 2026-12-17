@@ -202,6 +202,14 @@ export const STUDIO_MOVIES: StudioMovieEntry[] = [
     defaultLoop: true,
     hasSwfBuild: false,
   },
+  {
+    slug: 'solvx',
+    title: 'solvX AI Briefing',
+    category: 'Production',
+    description: 'Interactive 3D InfoDice stage powered by live AI news from solvx.uk.',
+    defaultLoop: true,
+    hasSwfBuild: true,
+  },
 ];
 
 export const DEFAULT_STUDIO_MOVIE =

@@ -39,7 +39,8 @@ export function WebThemeShell({ children }: { children: ReactNode }) {
   if (
     pathname?.startsWith('/studio') ||
     pathname?.startsWith('/budbuddies') ||
-    pathname?.startsWith('/sharpies')
+    pathname?.startsWith('/sharpies') ||
+    pathname?.startsWith('/solvx')
   ) {
     return <>{children}</>;
   }
