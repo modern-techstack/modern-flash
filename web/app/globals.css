@@ -1,7 +1,12 @@
-/* Techstack Dark Blue Theme (anchored to header primary blue #3858e9) */
+/* Techstack Black Theme (anchored to #000000) */
 :root,
 html {
   color-scheme: dark;
+  --mpw-color-blueberry-1: #000000;
+  --mpw-color-deep-blueberry: #111111;
+  --mpw-color-dark-blueberry: #000000;
+  --mpw-color-blueberry-3: #d4d4d8;
+  --mpw-color-blueberry-4: #f4f4f5;
 }
 
 body,
@@ -168,7 +173,7 @@ a.mpw-hero-showcase:focus-visible {
 .mpw-section--reversed {
   background-color: var(--mpw-color-white);
   color: var(--mpw-color-blueberry-1);
-  border-bottom: 1px solid rgba(56, 88, 233, 0.18);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .mpw-section--reversed .mpw-section-header {
@@ -217,7 +222,7 @@ a.mpw-hero-showcase:focus-visible {
   display: block;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(56, 88, 233, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.18);
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -371,7 +376,7 @@ a.mpw-hero-showcase:focus-visible {
 
 .mpw-cta-band--reversed {
   background-color: var(--mpw-color-white);
-  border-top: 1px solid rgba(56, 88, 233, 0.18);
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .mpw-cta-band--reversed .mpw-cta-giant {
