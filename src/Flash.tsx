@@ -64,6 +64,9 @@ const BudBuddies = lazy(() =>
 const Sharpies = lazy(() =>
   import('./MovieClips/Sharpies/Sharpies').then((m) => ({ default: m.Sharpies }))
 );
+const Solvx = lazy(() =>
+  import('./MovieClips/Solvx/Solvx').then((m) => ({ default: m.Solvx }))
+);
 
 export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
   {
@@ -495,6 +498,18 @@ export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
       case 'Sharpies':
         return (
           <Sharpies
+            loop={loop}
+            autoPlay={autoPlay}
+            speed={speed}
+            mode={mode}
+            theme={theme as any}
+            onComplete={onComplete}
+          />
+        );
+      case 'solvx':
+      case 'Solvx':
+        return (
+          <Solvx
             loop={loop}
             autoPlay={autoPlay}
             speed={speed}

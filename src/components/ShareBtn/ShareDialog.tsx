@@ -47,7 +47,7 @@ import {
   XIcon,
 } from 'react-share';
 
-export type ShareDialogTheme = 'default' | 'budbuddies' | 'light';
+export type ShareDialogTheme = 'default' | 'budbuddies' | 'light' | 'solvx';
 
 export interface ShareDialogProps {
   isOpen: boolean;
@@ -270,6 +270,7 @@ export function ShareDialog({
 }: ShareDialogProps) {
   const isBudBuddies = theme === 'budbuddies';
   const isLight = theme === 'light';
+  const isSolvx = theme === 'solvx';
   const palette = isBudBuddies
     ? {
         backdrop: 'rgba(17, 6, 23, 0.82)',
@@ -323,6 +324,33 @@ export function ShareDialog({
           copiedBadgeText: '#065F46',
           copiedBadgeBg: 'rgba(16, 185, 129, 0.12)',
           copiedBadgeBorder: 'rgba(16, 185, 129, 0.35)',
+        }
+    : isSolvx
+      ? {
+          backdrop: 'rgba(6, 10, 20, 0.84)',
+          panelBg: 'linear-gradient(160deg, #0F172A 0%, #060A14 100%)',
+          panelBorder: '1px solid rgba(56, 189, 248, 0.28)',
+          headerBg: 'rgba(6, 10, 20, 0.92)',
+          divider: 'rgba(148, 163, 184, 0.16)',
+          surfaceBg: 'rgba(15, 23, 42, 0.85)',
+          surfaceHoverBg: 'rgba(30, 41, 59, 0.98)',
+          surfaceBorder: 'rgba(56, 189, 248, 0.2)',
+          accent: '#38BDF8',
+          accentBorder: 'rgba(56, 189, 248, 0.55)',
+          figureBg: 'rgba(6, 10, 20, 0.72)',
+          previewBg: 'radial-gradient(ellipse at 30% 30%, rgba(56, 189, 248, 0.22) 0%, #0F172A 55%, #060A14 100%)',
+          previewBadgeBg: 'rgba(6, 10, 20, 0.86)',
+          previewBadgeBorder: 'rgba(56, 189, 248, 0.35)',
+          previewBadgeText: '#E0F2FE',
+          figcaptionBg: 'rgba(15, 23, 42, 0.94)',
+          headingText: '#F8FAFC',
+          mutedText: '#94A3B8',
+          bodyText: '#CBD5E1',
+          copyIconBg: 'rgba(15, 23, 42, 0.9)',
+          copiedIconBg: '#0284C7',
+          copiedBadgeText: '#38BDF8',
+          copiedBadgeBg: 'rgba(56, 189, 248, 0.16)',
+          copiedBadgeBorder: 'rgba(56, 189, 248, 0.45)',
         }
     : {
         backdrop: 'rgba(2, 6, 23, 0.78)',

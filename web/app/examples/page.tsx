@@ -24,7 +24,9 @@ export default async function ExamplesPage() {
     publishedRoutes = [];
   }
 
-  const routesToRender = publishedRoutes.filter((route) => route.slug !== 'sharpies');
+  const routesToRender = publishedRoutes.filter(
+    (route) => route.slug !== 'sharpies' && route.slug !== 'solvx',
+  );
 
   return (
     <SectionBand
@@ -33,6 +35,15 @@ export default async function ExamplesPage() {
       eyebrow="Examples"
     >
       <CardGrid columns={3}>
+        <Card
+          key="solvx"
+          title="solvX AI Briefing"
+          href="/solvx"
+          excerpt="Interactive 3D InfoDice stage powered by live AI news from solvx.uk."
+          badge="MovieClip"
+          imageSrc="/solvx-og.png"
+          imageAlt="solvX AI Briefing"
+        />
         <Card
           key="sharpies"
           title="Sharpies Top Trumps"

@@ -96,7 +96,9 @@ export type BuiltinMovie =
   | 'budbuddies'
   | 'BudBuddies'
   | 'sharpies'
-  | 'Sharpies';
+  | 'Sharpies'
+  | 'solvx'
+  | 'Solvx';
 
 export type { StarFighterProps, StarFighterProps as MacromediaProps } from './MovieClips/StarFighter';
 export type { FlashStoryProps } from './MovieClips/FlashStory';
@@ -130,6 +132,14 @@ export type {
 } from './MovieClips/InfoDice';
 export type { BudBuddiesProps, BudBuddiesMode } from './MovieClips/BudBuddies';
 export type { SharpiesProps, SharpiesMode } from './MovieClips/Sharpies';
+export type {
+  SolvxBriefingResponse,
+  SolvxCardItem,
+  SolvxMode,
+  SolvxProps,
+  SolvxStory,
+  SolvxTone,
+} from './MovieClips/Solvx';
 export type { HomeBtnProps } from './components/HomeBtn';
 
 /**

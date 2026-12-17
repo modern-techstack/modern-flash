@@ -291,6 +291,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
                 { id: 'info-dice', label: 'InfoDice 🎲' },
                 { id: 'budbuddies', label: 'BudBuddies 🎄' },
                 { id: 'sharpies', label: 'Sharpies 🖊️' },
+                { id: 'solvx', label: 'solvX AI News 🗞️' },
               ].map((m) => (
                 <button
                   key={m.id}
