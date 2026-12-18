@@ -25,7 +25,7 @@ export default async function ExamplesPage() {
   }
 
   const routesToRender = publishedRoutes.filter(
-    (route) => route.slug !== 'sharpies' && route.slug !== 'solvx',
+    (route) => route.slug !== 'starfighter' && route.slug !== 'sharpies' && route.slug !== 'solvx',
   );
 
   return (
@@ -35,6 +35,15 @@ export default async function ExamplesPage() {
       eyebrow="Examples"
     >
       <CardGrid columns={3}>
+        <Card
+          key="starfighter"
+          title="Starfighter"
+          href="/starfighter"
+          excerpt="First-person Earth Invasion HUD with incoming comic-inked enemy craft and starburst explosions."
+          badge="MovieClip"
+          imageSrc="/starfighter-og.png"
+          imageAlt="Starfighter Earth Invasion"
+        />
         <Card
           key="solvx"
           title="solvX AI Briefing"

@@ -1,12 +1,69 @@
 import { useState, useEffect, useRef, useCallback, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
-import { playLaserShootSound } from '../../Sound/fighterAudio';
+import { playLaserShootSound, playExplosionSound } from '../../Sound/fighterAudio';
 import { STARFIGHTER_FLASH_PATH, FLASH_RAYS } from './constants';
-import {
-  BASE_FAR_STARS,
-  BASE_MID_STARS,
-  BASE_NEAR_STARS,
-} from './starsData';
+import { EarthInvasionBackdrop } from './EarthInvasionBackdrop';
+import { EnemyCraft, type EnemyCraftType } from './EnemyCraft';
+import { ComicExplosion } from './ComicExplosion';
+
+interface ExplosionInstance {
+  id: number;
+  worldX: number;
+  worldY: number;
+  z: number;
+  progress: number;
+  seed: number;
+}
+
+interface EnemyInstance {
+  id: number;
+  type: EnemyCraftType;
+  worldX: number;
+  worldY: number;
+  z: number;
+  speed: number;
+  driftPhase: number;
+  driftAmp: number;
+  hp: number;
+  hitFlashUntil: number;
+}
+
+const ENEMY_TYPES: EnemyCraftType[] = ['tie', 'xwing', 'raider'];
+const MAX_ENEMIES = 3;
+
+function createEnemy(id: number, initialZ = 0.08): EnemyInstance {
+  const type = ENEMY_TYPES[id % ENEMY_TYPES.length];
+  return {
+    id,
+    type,
+    worldX: (Math.random() - 0.5) * 400,
+    worldY: (Math.random() - 0.5) * 180 - 20,
+    z: initialZ,
+    speed: 0.14 + Math.random() * 0.1,
+    driftPhase: Math.random() * Math.PI * 2,
+    driftAmp: 18 + Math.random() * 24,
+    hp: type === 'xwing' ? 2 : 1,
+    hitFlashUntil: 0,
+  };
+}
+
+function projectEnemy(enemy: EnemyInstance, cam: { x: number; y: number }) {
+  const perspective = 0.45 + enemy.z * 0.75;
+  const swayX = Math.sin(enemy.driftPhase) * enemy.driftAmp;
+  const swayY = Math.cos(enemy.driftPhase * 0.7) * (enemy.driftAmp * 0.35);
+  const screenX = 320 + (enemy.worldX + swayX - cam.x) * perspective;
+  const screenY = 165 + (enemy.worldY + swayY - cam.y) * perspective;
+  const scale = 0.16 + Math.pow(enemy.z, 1.55) * 1.15;
+  const bank = Math.cos(enemy.driftPhase) * 14;
+  const opacity =
+    enemy.z < 0.12
+      ? enemy.z / 0.12
+      : enemy.z > 0.96
+        ? Math.max(0, (1.08 - enemy.z) / 0.12)
+        : 1;
+  const hitRadius = Math.max(18, 28 * scale);
+  return { screenX, screenY, scale, bank, opacity, hitRadius };
+}
 
 export interface StarFighterProps {
   width?: string | number;
@@ -22,7 +79,7 @@ export type MacromediaProps = StarFighterProps;
 export function StarFighter({
   width = '100%',
   height = '100%',
-  color = '#4C979C',
+  color = '#99F6E4',
   className,
   style,
   showLogo = false,
@@ -44,11 +101,172 @@ export function StarFighter({
   });
   const [laserActive, setLaserActive] = useState(false);
   const fireTimeoutRef = useRef<number | null>(null);
+  const keysRef = useRef(keys);
+  keysRef.current = keys;
 
-  // Weapon fire trigger: shoots twin laser cannons towards the reticle crosshair
+  const nextEnemyIdRef = useRef(4);
+  const cameraRef = useRef({ x: 0, y: 0 });
+  const camVelRef = useRef({ vx: 0, vy: 0 });
+  const [camera, setCamera] = useState({ x: 0, y: 0 });
+  const [enemies, setEnemies] = useState<EnemyInstance[]>(() => [
+    createEnemy(1, 0.18),
+    createEnemy(2, 0.42),
+    createEnemy(3, 0.66),
+  ]);
+  const enemiesRef = useRef(enemies);
+  enemiesRef.current = enemies;
+
+  const [hitMarker, setHitMarker] = useState<{ x: number; y: number } | null>(null);
+  const hitMarkerTimeoutRef = useRef<number | null>(null);
+  const [explosions, setExplosions] = useState<ExplosionInstance[]>([]);
+  const nextExplosionIdRef = useRef(1);
+
+  // Enemy approach & first-person camera pan loop
+  useEffect(() => {
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const k = keysRef.current;
+      const inputX = (k.right ? 1 : 0) - (k.left ? 1 : 0);
+      const inputY = (k.down ? 1 : 0) - (k.up ? 1 : 0);
+
+      // Smooth velocity integration across a wide sky (holds heading when keys release)
+      const accel = 780;
+      const maxSpeedX = 280;
+      const maxSpeedY = 190;
+      const damping = Math.exp(-8 * dt);
+
+      camVelRef.current.vx =
+        inputX !== 0
+          ? Math.max(-maxSpeedX, Math.min(maxSpeedX, camVelRef.current.vx + inputX * accel * dt))
+          : camVelRef.current.vx * damping;
+      camVelRef.current.vy =
+        inputY !== 0
+          ? Math.max(-maxSpeedY, Math.min(maxSpeedY, camVelRef.current.vy + inputY * accel * dt))
+          : camVelRef.current.vy * damping;
+
+      cameraRef.current.x = Math.max(-240, Math.min(240, cameraRef.current.x + camVelRef.current.vx * dt));
+      cameraRef.current.y = Math.max(-120, Math.min(120, cameraRef.current.y + camVelRef.current.vy * dt));
+      setCamera({ x: cameraRef.current.x, y: cameraRef.current.y });
+
+      if (containerRef.current) {
+        const cx = cameraRef.current.x;
+        const cy = cameraRef.current.y;
+        const farEl = containerRef.current.querySelector('[data-part="backdrop-far"]');
+        const midEl = containerRef.current.querySelector('[data-part="backdrop-mid"]');
+        const nearEl = containerRef.current.querySelector('[data-part="backdrop-near"]');
+        if (farEl) gsap.set(farEl, { x: -cx * 0.16, y: -cy * 0.12 });
+        if (midEl) gsap.set(midEl, { x: -cx * 0.36, y: -cy * 0.24, rotation: inputX * -1.4, transformOrigin: '50% 80%' });
+        if (nearEl) gsap.set(nearEl, { x: -cx * 0.55, y: -cy * 0.35 });
+      }
+
+      setEnemies((prev) => {
+        const updated = prev
+          .map((e) => ({
+            ...e,
+            z: e.z + e.speed * dt,
+            driftPhase: e.driftPhase + dt * 1.4,
+          }))
+          .filter((e) => e.z < 1.08);
+
+        while (updated.length < MAX_ENEMIES) {
+          const id = nextEnemyIdRef.current++;
+          updated.push(createEnemy(id, 0.06 + Math.random() * 0.06));
+        }
+        return updated;
+      });
+
+      setExplosions((prev) =>
+        prev.length === 0
+          ? prev
+          : prev
+              .map((ex) => ({ ...ex, progress: ex.progress + dt / 0.72 }))
+              .filter((ex) => ex.progress < 1)
+      );
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  // Weapon fire trigger: shoots twin laser cannons towards the reticle crosshair & checks hits
   const handleFire = useCallback(() => {
     playLaserShootSound();
     setLaserActive(true);
+
+    const k = keysRef.current;
+    const aimX = 320 + (k.left && !k.right ? -26 : k.right && !k.left ? 26 : 0);
+    const aimY = 180 + (k.up && !k.down ? -18 : k.down && !k.up ? 18 : 0);
+    const cam = cameraRef.current;
+    const now = performance.now();
+
+    // Find closest enemy within the reticle lock-on cone
+    let hitTarget: { enemy: EnemyInstance; x: number; y: number } | null = null;
+    let bestDist = Infinity;
+
+    for (const enemy of enemiesRef.current) {
+      const proj = projectEnemy(enemy, cam);
+      const dist = Math.hypot(proj.screenX - aimX, proj.screenY - aimY);
+      if (dist <= proj.hitRadius + 14 && dist < bestDist) {
+        bestDist = dist;
+        hitTarget = { enemy, x: proj.screenX, y: proj.screenY };
+      }
+    }
+
+    if (hitTarget) {
+      const { enemy: targetEnemy, x: targetX, y: targetY } = hitTarget;
+      setHitMarker({ x: targetX, y: targetY });
+      if (hitMarkerTimeoutRef.current) window.clearTimeout(hitMarkerTimeoutRef.current);
+      hitMarkerTimeoutRef.current = window.setTimeout(() => setHitMarker(null), 160);
+
+      const isKill = targetEnemy.hp - 1 <= 0;
+
+      setEnemies((prev) =>
+        prev.flatMap((e) => {
+          if (e.id !== targetEnemy.id) return [e];
+          const nextHp = e.hp - 1;
+          if (nextHp <= 0) return [];
+          return [{ ...e, hp: nextHp, hitFlashUntil: now + 130 }];
+        })
+      );
+
+      if (isKill) {
+        const swayX = Math.sin(targetEnemy.driftPhase) * targetEnemy.driftAmp;
+        const swayY = Math.cos(targetEnemy.driftPhase * 0.7) * (targetEnemy.driftAmp * 0.35);
+        const exId = nextExplosionIdRef.current++;
+
+        setExplosions((prev) => [
+          ...prev,
+          {
+            id: exId,
+            worldX: targetEnemy.worldX + swayX,
+            worldY: targetEnemy.worldY + swayY,
+            z: targetEnemy.z,
+            progress: 0,
+            seed: targetEnemy.id * 17 + exId,
+          },
+        ]);
+
+        playExplosionSound((targetX - 320) / 320);
+
+        if (containerRef.current) {
+          const hudEl = containerRef.current.querySelector('[data-part="hud-assembly"]');
+          if (hudEl) {
+            gsap.fromTo(
+              hudEl,
+              { x: (Math.random() > 0.5 ? 1 : -1) * 5, y: -4 },
+              { x: 0, y: 0, duration: 0.28, ease: 'elastic.out(1, 0.4)' }
+            );
+          }
+        }
+      }
+    }
 
     if (containerRef.current) {
       const bracketLeft = containerRef.current.querySelector('[data-part="bracket-left"]');
@@ -120,7 +338,6 @@ export function StarFighter({
     if (!containerRef.current) return;
     const reticleEl = containerRef.current.querySelector('[data-part="reticle"]');
     const pitchLadderEl = containerRef.current.querySelector('[data-part="pitch-ladder"]');
-    const starfieldEl = containerRef.current.querySelector('[data-part="starfield-static"]');
 
     const telemetryPitch = containerRef.current.querySelector('[data-part="telemetry-pitch"]');
     const telemetryAzimuth = containerRef.current.querySelector('[data-part="telemetry-azimuth"]');
@@ -129,17 +346,14 @@ export function StarFighter({
 
     let targetX = 0;
     let targetRot = 0;
-    let starfieldShiftX = 0;
 
     if (keys.left && !keys.right) {
       targetX = -26;
       targetRot = -7.5;
-      starfieldShiftX = 14;
       if (telemetryAzimuth) telemetryAzimuth.textContent = 'AZM -018.5° // VEC: L-BANK';
     } else if (keys.right && !keys.left) {
       targetX = 26;
       targetRot = 7.5;
-      starfieldShiftX = -14;
       if (telemetryAzimuth) telemetryAzimuth.textContent = 'AZM +018.5° // VEC: R-BANK';
     } else {
       if (telemetryAzimuth) telemetryAzimuth.textContent = 'AZM +000.0° // VEC: HOLD';
@@ -184,15 +398,6 @@ export function StarFighter({
         y: ladderShiftY,
         transformOrigin: '50% 50%',
         duration: isSteering ? 0.22 : 0.35,
-        ease: isSteering ? 'power2.out' : 'sine.out',
-      });
-    }
-
-    if (starfieldEl) {
-      gsap.to(starfieldEl, {
-        x: starfieldShiftX,
-        transformOrigin: '50% 50%',
-        duration: isSteering ? 0.25 : 0.4,
         ease: isSteering ? 'power2.out' : 'sine.out',
       });
     }
@@ -270,11 +475,11 @@ export function StarFighter({
         justifyContent: 'center',
         userSelect: 'none',
         overflow: 'hidden',
-        background: '#040711',
+        background: '#19615E',
         ...style,
       }}
     >
-      {/* 1. PARALLAX STARFIELD & COCKPIT VIGNETTE (FULL-BLEED COVER LAYER) */}
+      {/* 1. EARTH INVASION PARALLAX BACKDROP & COCKPIT VIGNETTE (FULL-BLEED COVER LAYER) */}
       <svg
         viewBox="0 0 640 360"
         preserveAspectRatio="xMidYMid slice"
@@ -290,86 +495,37 @@ export function StarFighter({
         aria-hidden="true"
       >
         <defs>
-          {/* Deep space radial vignette */}
-          <radialGradient id="cockpitVignette" cx="50%" cy="50%" r="65%">
-            <stop offset="0%" stopColor="#0a1024" stopOpacity="0" />
-            <stop offset="70%" stopColor="#040711" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#020409" stopOpacity="0.85" />
+          {/* Teal atmospheric Earth sky gradient */}
+          <linearGradient id="earthSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#144D4B" />
+            <stop offset="55%" stopColor="#247B76" />
+            <stop offset="100%" stopColor="#4EA79B" />
+          </linearGradient>
+
+          {/* Warm jade-mint horizon haze */}
+          <radialGradient id="horizonGlow" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stopColor="#85D7C6" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#4EA79B" stopOpacity="0" />
           </radialGradient>
 
-          {/* Near star glow filter */}
-          <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur" />
+          {/* Subtle glow for the monolithic KI tower emblem */}
+          <filter id="kiEmblemGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+
+          {/* Cockpit canopy edge vignette */}
+          <radialGradient id="cockpitVignette" cx="50%" cy="50%" r="68%">
+            <stop offset="0%" stopColor="#0D3B39" stopOpacity="0" />
+            <stop offset="72%" stopColor="#072221" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#031212" stopOpacity="0.78" />
+          </radialGradient>
         </defs>
 
-        {/* 1. DEEP SPACE STARFIELD (STOPPED & AT REST) */}
-        <g data-part="starfield-static">
-          {/* Layer A: Distant Deep Space Stars */}
-          <g data-part="stars-far">
-            {BASE_FAR_STARS.map((star, idx) => (
-              <circle
-                key={`far-${idx}`}
-                cx={star.x}
-                cy={star.y}
-                r={star.r}
-                fill="#cbd5e1"
-                opacity={star.o}
-              />
-            ))}
-          </g>
-
-          {/* Layer B: Mid-Field Stars */}
-          <g data-part="stars-mid">
-            {BASE_MID_STARS.map((star, idx) => (
-              <circle
-                key={`mid-${idx}`}
-                cx={star.x}
-                cy={star.y}
-                r={star.r}
-                fill="#93c5fd"
-                opacity={star.o}
-              />
-            ))}
-          </g>
-
-          {/* Layer C: Near Stellar Objects with 4-Point Diffraction Spikes */}
-          <g data-part="stars-near" filter="url(#starGlow)">
-            {BASE_NEAR_STARS.map((star, idx) => (
-              <g key={`near-${idx}`}>
-                <circle
-                  cx={star.x}
-                  cy={star.y}
-                  r={star.r}
-                  fill="#ffffff"
-                  opacity={star.o}
-                />
-                <line
-                  x1={star.x - star.r * 2.5}
-                  y1={star.y}
-                  x2={star.x + star.r * 2.5}
-                  y2={star.y}
-                  stroke="#ffffff"
-                  strokeWidth="0.5"
-                  opacity={star.o * 0.7}
-                />
-                <line
-                  x1={star.x}
-                  y1={star.y - star.r * 2.5}
-                  x2={star.x}
-                  y2={star.y + star.r * 2.5}
-                  stroke="#ffffff"
-                  strokeWidth="0.5"
-                  opacity={star.o * 0.7}
-                />
-              </g>
-            ))}
-          </g>
-        </g>
+        <EarthInvasionBackdrop />
 
         {/* Full-bleed cockpit canopy vignette */}
         <rect
@@ -394,6 +550,7 @@ export function StarFighter({
           display: 'block',
           overflow: 'visible',
           pointerEvents: 'none',
+          filter: 'drop-shadow(0 1px 2px rgba(3, 20, 20, 0.85))',
         }}
         aria-label="Starfighter Cockpit HUD & Dynamic Telemetry"
       >
@@ -404,7 +561,77 @@ export function StarFighter({
           </clipPath>
         </defs>
 
-        {/* 2. CENTRAL STARFIGHTER HUD RETICLE ASSEMBLY (CENTERED) */}
+        {/* 2. INCOMING ENEMY INVADERS (BACK-TO-FRONT DEPTH SORTED) */}
+        <g data-part="enemies-layer">
+          {(() => {
+            const aimX = 320 + (keys.left && !keys.right ? -26 : keys.right && !keys.left ? 26 : 0);
+            const aimY = 180 + (keys.up && !keys.down ? -18 : keys.down && !keys.up ? 18 : 0);
+            const now = performance.now();
+
+            return [...enemies]
+              .sort((a, b) => a.z - b.z)
+              .map((enemy) => {
+                const { screenX, screenY, scale, bank, opacity, hitRadius } = projectEnemy(enemy, camera);
+                const isLocked = Math.hypot(screenX - aimX, screenY - aimY) <= hitRadius + 14;
+                const isFlashing = now < enemy.hitFlashUntil;
+
+                return (
+                  <g
+                    key={enemy.id}
+                    data-enemy-id={enemy.id}
+                    transform={`translate(${screenX.toFixed(1)}, ${screenY.toFixed(1)}) rotate(${bank.toFixed(1)}) scale(${scale.toFixed(3)})`}
+                    opacity={opacity}
+                  >
+                    <EnemyCraft type={enemy.type} hitFlash={isFlashing} />
+                    {isLocked && (
+                      <polygon
+                        points="0,-30 30,0 0,30 -30,0"
+                        fill="none"
+                        stroke="#FF6B1A"
+                        strokeWidth={2 / Math.max(scale, 0.35)}
+                        strokeDasharray="6 4"
+                        opacity="0.9"
+                      />
+                    )}
+                  </g>
+                );
+              });
+          })()}
+
+          {/* Comic-book starburst explosions */}
+          {explosions.map((ex) => {
+            const perspective = 0.45 + ex.z * 0.75;
+            const screenX = 320 + (ex.worldX - camera.x) * perspective;
+            const screenY = 165 + (ex.worldY - camera.y) * perspective;
+            const scale = 0.35 + Math.pow(ex.z, 1.4) * 1.25;
+
+            return (
+              <g
+                key={`explosion-${ex.id}`}
+                transform={`translate(${screenX.toFixed(1)}, ${screenY.toFixed(1)})`}
+              >
+                <ComicExplosion progress={ex.progress} scale={scale} seed={ex.seed} />
+              </g>
+            );
+          })}
+
+          {/* Brief hit-marker X on laser impact */}
+          {hitMarker && (
+            <g
+              transform={`translate(${hitMarker.x.toFixed(1)}, ${hitMarker.y.toFixed(1)})`}
+              stroke="#FFD166"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            >
+              <line x1="-10" y1="-10" x2="-4" y2="-4" />
+              <line x1="10" y1="-10" x2="4" y2="-4" />
+              <line x1="-10" y1="10" x2="-4" y2="4" />
+              <line x1="10" y1="10" x2="4" y2="4" />
+            </g>
+          )}
+        </g>
+
+        {/* 3. CENTRAL STARFIGHTER HUD RETICLE ASSEMBLY (CENTERED) */}
         <g data-part="hud-assembly">
           {/* Main Reticle Assembly, Centered at 320, 180 */}
           <g data-part="reticle">
@@ -451,68 +678,86 @@ export function StarFighter({
               </text>
             </g>
 
-            {/* Twin Laser Bolt Bursts (Active when firing) */}
+            {/* Twin Laser Bolt Bursts (Active when firing, hot-orange comic beams) */}
             {laserActive && (
               <g data-part="laser-burst" pointerEvents="none">
                 {/* Left primary laser bolt */}
                 <line
-                  x1="264"
-                  y1="230"
-                  x2="312"
+                  x1="150"
+                  y1="348"
+                  x2="314"
                   y2="184"
-                  stroke="#38bdf8"
-                  strokeWidth="4"
+                  stroke="#FF5A1F"
+                  strokeWidth="5"
                   strokeLinecap="round"
                   opacity="0.95"
                 />
                 <line
-                  x1="264"
-                  y1="230"
-                  x2="312"
+                  x1="150"
+                  y1="348"
+                  x2="314"
                   y2="184"
-                  stroke="#ffffff"
-                  strokeWidth="1.5"
+                  stroke="#FFD166"
+                  strokeWidth="2"
                   strokeLinecap="round"
                 />
                 {/* Right primary laser bolt */}
                 <line
-                  x1="376"
-                  y1="230"
-                  x2="328"
+                  x1="490"
+                  y1="348"
+                  x2="326"
                   y2="184"
-                  stroke="#38bdf8"
-                  strokeWidth="4"
+                  stroke="#FF5A1F"
+                  strokeWidth="5"
                   strokeLinecap="round"
                   opacity="0.95"
                 />
                 <line
-                  x1="376"
-                  y1="230"
-                  x2="328"
+                  x1="490"
+                  y1="348"
+                  x2="326"
                   y2="184"
-                  stroke="#ffffff"
-                  strokeWidth="1.5"
+                  stroke="#FFD166"
+                  strokeWidth="2"
                   strokeLinecap="round"
                 />
                 {/* Impact convergence flash */}
-                <circle cx="320" cy="180" r="14" fill="#38bdf8" opacity="0.6" />
-                <circle cx="320" cy="180" r="6" fill="#ffffff" opacity="0.95" />
+                <circle cx="320" cy="180" r="15" fill="#FF5A1F" opacity="0.65" />
+                <circle cx="320" cy="180" r="7" fill="#FFD166" opacity="0.95" />
+                <circle cx="320" cy="180" r="3" fill="#FFFFFF" />
               </g>
             )}
 
             {/* Starfighter Targeting Acquisition Brackets */}
-            <g data-part="target-brackets" stroke={color} strokeWidth="2.8" fill="none" opacity="0.95">
-              {/* Left Bracket */}
-              <path
-                data-part="bracket-left"
-                d="M 276,160 L 260,160 L 260,200 L 276,200"
-              />
-              {/* Right Bracket */}
-              <path
-                data-part="bracket-right"
-                d="M 364,160 L 380,160 L 380,200 L 364,200"
-              />
-            </g>
+            {(() => {
+              const aimX = 320 + (keys.left && !keys.right ? -26 : keys.right && !keys.left ? 26 : 0);
+              const aimY = 180 + (keys.up && !keys.down ? -18 : keys.down && !keys.up ? 18 : 0);
+              const hasLock = enemies.some((enemy) => {
+                const proj = projectEnemy(enemy, camera);
+                return Math.hypot(proj.screenX - aimX, proj.screenY - aimY) <= proj.hitRadius + 14;
+              });
+
+              return (
+                <g
+                  data-part="target-brackets"
+                  stroke={hasLock ? '#FF6B1A' : color}
+                  strokeWidth="2.8"
+                  fill="none"
+                  opacity="0.95"
+                >
+                  {/* Left Bracket */}
+                  <path
+                    data-part="bracket-left"
+                    d="M 276,160 L 260,160 L 260,200 L 276,200"
+                  />
+                  {/* Right Bracket */}
+                  <path
+                    data-part="bracket-right"
+                    d="M 364,160 L 380,160 L 380,200 L 364,200"
+                  />
+                </g>
+              );
+            })()}
           </g>
         </g>
 

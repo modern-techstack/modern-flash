@@ -4,7 +4,6 @@ import {
   Hero,
   SectionBand,
 } from '@modern-techstack/theme-mpw';
-import { HomeSpriteSection } from '@/components/HomeSpriteSection';
 
 const BOOK_URL =
   process.env.NODE_ENV === 'development'
@@ -14,8 +13,6 @@ const BOOK_URL =
 export default function HomePage() {
   return (
     <>
-      <HomeSpriteSection />
-
       <SectionBand id="docs" className="mpw-section--reversed">
         <div className="mpw-hero-grid" style={{ alignItems: 'center' }}>
           <div>
