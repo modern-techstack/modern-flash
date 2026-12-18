@@ -70,6 +70,9 @@ const Solvx = lazy(() =>
 const MyEffect = lazy(() =>
   import('./MovieClips/MyEffect/MyEffect').then((m) => ({ default: m.MyEffect }))
 );
+const FlashLoading = lazy(() =>
+  import('./MovieClips/FlashLoading/FlashLoading').then((m) => ({ default: m.FlashLoading }))
+);
 
 export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
   {
@@ -526,6 +529,18 @@ export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
       case 'MyEffect':
         return (
           <MyEffect
+            loop={loop}
+            autoPlay={autoPlay}
+            speed={speed}
+            mode={mode}
+            theme={theme as any}
+            onComplete={onComplete}
+          />
+        );
+      case 'flash-loading':
+      case 'FlashLoading':
+        return (
+          <FlashLoading
             loop={loop}
             autoPlay={autoPlay}
             speed={speed}

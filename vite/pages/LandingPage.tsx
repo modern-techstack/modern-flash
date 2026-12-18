@@ -297,6 +297,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
                 { id: 'sharpies', label: 'Sharpies 🖊️' },
                 { id: 'solvx', label: 'solvX AI News 🗞️' },
                 { id: 'my-effect', label: 'MyEffect ✨' },
+                { id: 'flash-loading', label: 'Flash Loading ⚡' },
               ].map((m) => (
                 <button
                   key={m.id}

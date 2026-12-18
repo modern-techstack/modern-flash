@@ -307,6 +307,7 @@ a:focus-visible {
   color: #ffffff;
 }
 
+/* Temporarily disabled 860px breakpoint
 @media (max-width: 860px) {
   .mpw-primary-nav,
   .mpw-nav-cta {
@@ -317,6 +318,7 @@ a:focus-visible {
     display: inline-flex;
   }
 }
+*/
 
 /* Layout Containers & Sections */
 .mpw-container {
@@ -430,6 +432,7 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Temporarily disabled 860px breakpoint
 @media (max-width: 860px) {
   .mpw-hero {
     padding: 3.5rem 0 4rem;
@@ -440,6 +443,7 @@ a:focus-visible {
     gap: 2.5rem;
   }
 }
+*/
 
 .mpw-hero-title {
   margin: 0 0 1.25rem;
@@ -570,12 +574,14 @@ a:focus-visible {
   gap: 2.5rem;
 }
 
+/* Temporarily disabled 860px breakpoint
 @media (max-width: 860px) {
   .mpw-pillars {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
 }
+*/
 
 .mpw-pillar-title {
   margin: 0 0 0.75rem;
@@ -958,11 +964,13 @@ a:focus-visible {
   margin-bottom: 3rem;
 }
 
+/* Temporarily disabled 860px breakpoint
 @media (max-width: 860px) {
   .mpw-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+*/
 
 @media (max-width: 560px) {
   .mpw-footer-grid {

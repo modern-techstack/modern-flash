@@ -521,6 +521,7 @@ html.is-navigating .mpw-nav-overlay {
   top: 2rem;
 }
 
+/* Temporarily disabled 860px breakpoint
 @media (max-width: 860px) {
   .mpw-docs-grid {
     grid-template-columns: 1fr;
@@ -531,3 +532,4 @@ html.is-navigating .mpw-nav-overlay {
     position: static;
   }
 }
+*/

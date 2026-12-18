@@ -86,7 +86,7 @@ export function NavigationCursor() {
           height={36}
           aria-hidden="true"
         />
-        <span className="mpw-nav-overlay-label">Loading…</span>
+        <span className="mpw-nav-overlay-label"></span>
       </div>
     </div>
   );

@@ -25,7 +25,11 @@ export default async function ExamplesPage() {
   }
 
   const routesToRender = publishedRoutes.filter(
-    (route) => route.slug !== 'starfighter' && route.slug !== 'sharpies' && route.slug !== 'solvx',
+    (route) =>
+      route.slug !== 'starfighter' &&
+      route.slug !== 'sharpies' &&
+      route.slug !== 'solvx' &&
+      route.slug !== 'my-effect',
   );
 
   return (
@@ -35,6 +39,15 @@ export default async function ExamplesPage() {
       eyebrow="Examples"
     >
       <CardGrid columns={3}>
+        <Card
+          key="my-effect"
+          title="MyEffect"
+          href="/studio/my-effect"
+          excerpt="Interactive text effect mini-studio with live font, weight, size, spacing, colour, and GSAP animation controls."
+          badge="MovieClip"
+          imageSrc="/my-effect-og.png"
+          imageAlt="MyEffect Text Effect Studio"
+        />
         <Card
           key="starfighter"
           title="Starfighter"

@@ -101,7 +101,9 @@ export type BuiltinMovie =
   | 'Solvx'
   | 'my-effect'
   | 'myeffect'
-  | 'MyEffect';
+  | 'MyEffect'
+  | 'flash-loading'
+  | 'FlashLoading';
 
 export type { StarFighterProps, StarFighterProps as MacromediaProps } from './MovieClips/StarFighter';
 export type { FlashStoryProps } from './MovieClips/FlashStory';
@@ -144,6 +146,7 @@ export type {
   SolvxTone,
 } from './MovieClips/Solvx';
 export type { MyEffectProps, MyEffectMode, MyEffectPreset } from './MovieClips/MyEffect';
+export type { FlashLoadingProps, FlashLoadingMode } from './MovieClips/FlashLoading';
 export type { HomeBtnProps } from './components/HomeBtn';
 
 /**

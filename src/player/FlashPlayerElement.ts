@@ -7,6 +7,7 @@
  */
 
 import { FlashRegistry } from './registry';
+import { FLASH_RAYS } from '../MovieClips/StarFighter/constants';
 import type {
   FlashMovieDefinition,
   FlashMovieInstance,
@@ -107,8 +108,9 @@ const PLAYER_STYLES = `
 
 .flash-preloader-logo {
   display: block;
-  height: 48px;
+  height: 64px;
   width: auto;
+  overflow: visible;
 }
 
 .flash-preloader-track {
@@ -188,6 +190,7 @@ export class FlashPlayerElement extends HTMLElement {
   private activeInstance: FlashMovieInstance | null = null;
   private activeDefinition: FlashMovieDefinition | null = null;
   private audioCtx: AudioContext | null = null;
+  private loadingAnimations: Animation[] = [];
 
   public get definition(): FlashMovieDefinition | null {
     return this.activeDefinition;
@@ -205,6 +208,7 @@ export class FlashPlayerElement extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    this.stopLoadingAnimation();
     this.destroyActiveMovie();
   }
 
@@ -298,14 +302,11 @@ export class FlashPlayerElement extends HTMLElement {
     this.overlayEl.className = 'flash-loading-overlay hidden';
     this.overlayEl.innerHTML = `
       <div class="flash-preloader-card" role="status" aria-live="polite">
-        <svg class="flash-preloader-logo" viewBox="0 0 365.270812 750" aria-hidden="true">
-          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-            <g>
-              <polygon fill="#FFFFFF" points="174.782997 18.9127238 32.2922567 363.574453 167.283484 363.574453 92.2883576 723.221475 362.270812 281.155344 227.279585 281.155344 309.774223 18.9127238" />
-              <polygon fill="#FFFFFF" points="147.49074 -19 5 325.66173 139.991227 325.66173 64.996101 685.308751 334.978556 243.24262 199.987328 243.24262 282.481967 -19" />
-              <path d="M289.43833,6.55701885 L207.058908,261.027632 L354.948807,261.027632 L82.4844644,721.837385 L160.142671,340.84079 L11.7166474,340.84079 L149.8754,6.55701885 L289.43833,6.55701885 Z" stroke="#000000" stroke-width="10" fill="#FCFF20" fill-rule="nonzero" />
-            </g>
-          </g>
+        <svg class="flash-preloader-logo" viewBox="155 25 205 175" aria-hidden="true">
+          ${FLASH_RAYS.map(
+            (d, idx) =>
+              `<path data-flash-ray="${idx}" d="${d}" fill="#FCFF20" fill-rule="nonzero" />`
+          ).join('')}
         </svg>
         <div class="flash-preloader-track">
           <div class="flash-preloader-fill indeterminate"></div>
@@ -589,12 +590,76 @@ export class FlashPlayerElement extends HTMLElement {
     this.activeDefinition = null;
   }
 
+  private startLoadingAnimation(): void {
+    this.stopLoadingAnimation();
+    if (!this.overlayEl) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const logo = this.overlayEl.querySelector<SVGSVGElement>('.flash-preloader-logo');
+    const rays = this.overlayEl.querySelectorAll<SVGPathElement>('[data-flash-ray]');
+    if (!logo || typeof logo.animate !== 'function') return;
+
+    this.loadingAnimations.push(
+      logo.animate(
+        [
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(6deg)' },
+          { transform: 'rotate(0deg)' },
+        ],
+        {
+          duration: 1200,
+          iterations: Infinity,
+          easing: 'ease-in-out',
+        }
+      )
+    );
+
+    rays.forEach((ray, idx) => {
+      ray.style.transformOrigin = '256px 112px';
+      this.loadingAnimations.push(
+        ray.animate(
+          [
+            { transform: 'scale(0.35)', opacity: 0.2, fill: '#FCFF20' },
+            { transform: 'scale(1)', opacity: 1, fill: '#FCFF20', offset: 0.35 },
+            { transform: 'scale(1.07)', opacity: 1, fill: '#FFFFFF', offset: 0.52 },
+            { transform: 'scale(1)', opacity: 1, fill: '#FCFF20', offset: 0.72 },
+            { transform: 'scale(0.35)', opacity: 0.2, fill: '#FCFF20' },
+          ],
+          {
+            duration: 1200,
+            delay: idx * 55,
+            iterations: Infinity,
+            easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          }
+        )
+      );
+    });
+  }
+
+  private stopLoadingAnimation(): void {
+    this.loadingAnimations.forEach((anim) => {
+      try {
+        anim.cancel();
+      } catch {
+        // Ignore already-finished animations
+      }
+    });
+    this.loadingAnimations = [];
+  }
+
   private showLoading(show: boolean): void {
     if (!this.overlayEl) return;
     if (show) {
       this.overlayEl.classList.remove('hidden');
+      this.startLoadingAnimation();
     } else {
       this.overlayEl.classList.add('hidden');
+      this.stopLoadingAnimation();
     }
   }
 
