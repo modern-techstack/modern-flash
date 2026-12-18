@@ -4,11 +4,12 @@ import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 
 const NAVIGATING_CLASS = 'is-navigating';
-const SAFETY_TIMEOUT_MS = 10_000;
+const SAFETY_TIMEOUT_MS = 30_000;
 
 /**
- * Sets `cursor: wait` on the document when a same-origin link click navigates
- * to a different route, and clears it as soon as the new route renders.
+ * Sets `is-navigating` on the document when a same-origin link click navigates
+ * to a different route, showing a full-screen loading overlay and wait cursor
+ * until the new route renders.
  */
 export function NavigationCursor() {
   const pathname = usePathname();
@@ -63,17 +64,30 @@ export function NavigationCursor() {
       timeoutRef.current = window.setTimeout(clearNavigating, SAFETY_TIMEOUT_MS);
     };
 
-    document.addEventListener('click', handleClick);
+    document.addEventListener('click', handleClick, { capture: true });
     window.addEventListener('pageshow', clearNavigating);
     window.addEventListener('popstate', clearNavigating);
 
     return () => {
-      document.removeEventListener('click', handleClick);
+      document.removeEventListener('click', handleClick, { capture: true });
       window.removeEventListener('pageshow', clearNavigating);
       window.removeEventListener('popstate', clearNavigating);
       clearNavigating();
     };
   }, []);
 
-  return null;
+  return (
+    <div className="mpw-nav-overlay" role="status" aria-live="polite" aria-label="Loading page">
+      <div className="mpw-nav-overlay-inner">
+        <img
+          src="/favicon.svg"
+          alt=""
+          width={36}
+          height={36}
+          aria-hidden="true"
+        />
+        <span className="mpw-nav-overlay-label">Loading…</span>
+      </div>
+    </div>
+  );
 }

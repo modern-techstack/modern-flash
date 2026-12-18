@@ -23,4 +23,5 @@ export * from './InfoDice';
 export * from './BudBuddies';
 export * from './Sharpies';
 export * from './Solvx';
+export * from './MyEffect';
 

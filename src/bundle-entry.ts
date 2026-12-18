@@ -21,6 +21,7 @@ import { InfoDice } from './MovieClips/InfoDice';
 import { BudBuddies } from './MovieClips/BudBuddies';
 import { Sharpies } from './MovieClips/Sharpies';
 import { Solvx } from './MovieClips/Solvx';
+import { MyEffect } from './MovieClips/MyEffect';
 import { HomeBtn } from './components/HomeBtn';
 import { soundManager, FlashSound, playSound, stopAllSounds, SOUND_MANIFEST, SOUND_CATALOG } from './Sound';
 import { themes, getTheme, appleTheme, AppleButton } from './themes';
@@ -117,6 +118,7 @@ if (typeof window !== 'undefined') {
     BudBuddies,
     Sharpies,
     Solvx,
+    MyEffect,
     HomeBtn,
     parsePrompt,
     actionScripts,
@@ -159,6 +161,7 @@ export {
   BudBuddies,
   Sharpies,
   Solvx,
+  MyEffect,
   HomeBtn,
   parsePrompt,
   actionScripts,

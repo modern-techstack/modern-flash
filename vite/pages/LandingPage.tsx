@@ -29,10 +29,13 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
     return 'battletank';
   })();
 
-  // Studio canvas is dark-themed; mark host document for MovieClip auto-detection
+  const isWhiteStudioBg =
+    activeMovie === 'my-effect' || activeMovie === 'myeffect' || activeMovie === 'MyEffect';
+
+  // Mark host document theme for MovieClip auto-detection
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }, []);
+    document.documentElement.setAttribute('data-theme', isWhiteStudioBg ? 'light' : 'dark');
+  }, [isWhiteStudioBg]);
 
   // Close dialog on Escape key
   useEffect(() => {
@@ -77,8 +80,8 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
         width: '100vw',
         height: '100vh',
         overflow: 'hidden',
-        backgroundColor: '#000000',
-        color: '#f8fafc',
+        backgroundColor: isWhiteStudioBg ? '#ffffff' : '#000000',
+        color: isWhiteStudioBg ? '#0f172a' : '#f8fafc',
         boxSizing: 'border-box',
         userSelect: 'none',
       }}
@@ -116,6 +119,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
             width="100%"
             height="100%"
             color="transparent"
+            mode={isWhiteStudioBg ? 'light' : undefined}
             onNavigate={onNavigate}
             onComplete={
               activeMovie === 'info-dice' || activeMovie === 'InfoDice'
@@ -292,6 +296,7 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
                 { id: 'budbuddies', label: 'BudBuddies 🎄' },
                 { id: 'sharpies', label: 'Sharpies 🖊️' },
                 { id: 'solvx', label: 'solvX AI News 🗞️' },
+                { id: 'my-effect', label: 'MyEffect ✨' },
               ].map((m) => (
                 <button
                   key={m.id}
