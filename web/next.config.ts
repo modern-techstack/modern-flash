@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://firebasestorage.googleapis.com https://lh3.googleusercontent.com https://*.cesium.com https://*.virtualearth.net http://*.tiles.virtualearth.net https://*.googleapis.com https://*.gstatic.com https://gpxroute.pro",
   "font-src 'self' data:",
-  "connect-src 'self' blob: https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.cesium.com https://*.virtualearth.net http://*.tiles.virtualearth.net https://solvx.uk",
+  "connect-src 'self' blob: https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.cesium.com https://*.virtualearth.net http://*.tiles.virtualearth.net https://solvx.uk https://us-central1-goldlabel-pr0.cloudfunctions.net",
   "worker-src 'self' blob:",
   "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
   "frame-ancestors 'none'",

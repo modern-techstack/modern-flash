@@ -1,8 +1,10 @@
 {
-  "flash-player.js": "602cfb221e61",
-  "flash-player.min.js": "710140484c3a",
+  "flash-player.js": "70601a11928c",
+  "flash-player.min.js": "34e16fdfd20f",
   "movies/budbuddies.swf.iife.js": "1ae265a688d3",
   "movies/budbuddies.swf.js": "cdc1d3b9311d",
+  "movies/flash-loading.swf.iife.js": "6a180b71c035",
+  "movies/flash-loading.swf.js": "b55d48524bd0",
   "movies/goldlabel.swf.iife.js": "bd9428b74ac5",
   "movies/goldlabel.swf.js": "8eea93d24802",
   "movies/govmint.swf.iife.js": "02f854afc6ed",

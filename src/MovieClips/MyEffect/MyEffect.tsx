@@ -33,7 +33,7 @@ export const MyEffect: FC<MyEffectProps> = ({
   speed = 1,
   mode = 'light',
   headline = 'MyEffect',
-  effect: initialEffect = 'pulse',
+  effect: initialEffect = 'pop',
   onComplete,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -327,7 +327,7 @@ export const MyEffect: FC<MyEffectProps> = ({
               step={1}
               value={fontSize}
               onChange={(e) => setFontSize(Number(e.target.value))}
-              style={{ height: 30, accentColor: '#38bdf8', cursor: 'pointer' }}
+              style={{ height: 30, accentColor: isDark ? '#a3a3a3' : '#737373', opacity: 0.8, cursor: 'pointer' }}
             />
           </label>
 
@@ -340,7 +340,7 @@ export const MyEffect: FC<MyEffectProps> = ({
               step={0.01}
               value={letterSpacing}
               onChange={(e) => setLetterSpacing(Number(e.target.value))}
-              style={{ height: 30, accentColor: '#38bdf8', cursor: 'pointer' }}
+              style={{ height: 30, accentColor: isDark ? '#a3a3a3' : '#737373', opacity: 0.8, cursor: 'pointer' }}
             />
           </label>
 
