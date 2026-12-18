@@ -1,18 +1,45 @@
-/* Techstack Black Theme (anchored to #000000) */
+/* Techstack Dark Blue Theme (anchored to header primary blue #3858e9) */
 :root,
 html {
   color-scheme: dark;
-  --mpw-color-blueberry-1: #000000;
-  --mpw-color-deep-blueberry: #111111;
-  --mpw-color-dark-blueberry: #000000;
-  --mpw-color-blueberry-3: #d4d4d8;
-  --mpw-color-blueberry-4: #f4f4f5;
 }
 
 body,
 .mpw-shell {
   background-color: var(--mpw-color-blueberry-1);
   color: var(--mpw-color-white);
+}
+
+.mpw-main {
+  min-height: calc(100dvh - 61px);
+  display: flex;
+  flex-direction: column;
+}
+
+.mpw-main > section:only-child {
+  flex: 1 0 auto;
+}
+
+.about-flash-flow {
+  display: flow-root;
+}
+
+.about-flash-flow .mpw-section-lead {
+  max-width: none;
+}
+
+.about-flash-float {
+  float: right;
+  width: 50%;
+  margin: 0 0 1.5rem 2rem;
+}
+
+@media (max-width: 767px) {
+  .about-flash-float {
+    float: none;
+    width: 100%;
+    margin: 1.5rem 0;
+  }
 }
 
 :focus-visible {
@@ -173,7 +200,7 @@ a.mpw-hero-showcase:focus-visible {
 .mpw-section--reversed {
   background-color: var(--mpw-color-white);
   color: var(--mpw-color-blueberry-1);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  border-bottom: 1px solid rgba(56, 88, 233, 0.18);
 }
 
 .mpw-section--reversed .mpw-section-header {
@@ -222,7 +249,7 @@ a.mpw-hero-showcase:focus-visible {
   display: block;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(56, 88, 233, 0.22);
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -376,7 +403,7 @@ a.mpw-hero-showcase:focus-visible {
 
 .mpw-cta-band--reversed {
   background-color: var(--mpw-color-white);
-  border-top: 1px solid rgba(0, 0, 0, 0.14);
+  border-top: 1px solid rgba(56, 88, 233, 0.18);
 }
 
 .mpw-cta-band--reversed .mpw-cta-giant {
@@ -451,6 +478,36 @@ html.is-navigating * {
   cursor: wait !important;
 }
 
+.mpw-nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--mpw-color-blueberry-1);
+  color: var(--mpw-color-white);
+  align-items: center;
+  justify-content: center;
+}
+
+html.is-navigating .mpw-nav-overlay {
+  display: flex;
+}
+
+.mpw-nav-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mpw-nav-overlay-label {
+  font-family: var(--mpw-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
 /* Docs 2-Column Layout */
 .mpw-docs-grid {
   display: grid;
@@ -464,6 +521,7 @@ html.is-navigating * {
   top: 2rem;
 }
 
+/* Temporarily disabled 860px breakpoint
 @media (max-width: 860px) {
   .mpw-docs-grid {
     grid-template-columns: 1fr;
@@ -474,3 +532,4 @@ html.is-navigating * {
     position: static;
   }
 }
+*/

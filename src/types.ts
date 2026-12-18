@@ -98,7 +98,12 @@ export type BuiltinMovie =
   | 'sharpies'
   | 'Sharpies'
   | 'solvx'
-  | 'Solvx';
+  | 'Solvx'
+  | 'my-effect'
+  | 'myeffect'
+  | 'MyEffect'
+  | 'flash-loading'
+  | 'FlashLoading';
 
 export type { StarFighterProps, StarFighterProps as MacromediaProps } from './MovieClips/StarFighter';
 export type { FlashStoryProps } from './MovieClips/FlashStory';
@@ -140,6 +145,8 @@ export type {
   SolvxStory,
   SolvxTone,
 } from './MovieClips/Solvx';
+export type { MyEffectProps, MyEffectMode, MyEffectPreset } from './MovieClips/MyEffect';
+export type { FlashLoadingProps, FlashLoadingMode } from './MovieClips/FlashLoading';
 export type { HomeBtnProps } from './components/HomeBtn';
 
 /**

@@ -18,7 +18,7 @@ export default function GlobalError({
             style={{
               minHeight: 44,
               padding: '0.75rem 1.5rem',
-              background: '#000000',
+              background: '#3858e9',
               color: '#ffffff',
               border: 'none',
               cursor: 'pointer',

@@ -4,7 +4,6 @@ import {
   Hero,
   SectionBand,
 } from '@modern-techstack/theme-mpw';
-import { HomeSpriteSection } from '@/components/HomeSpriteSection';
 
 const BOOK_URL =
   process.env.NODE_ENV === 'development'
@@ -14,22 +13,20 @@ const BOOK_URL =
 export default function HomePage() {
   return (
     <>
-      <HomeSpriteSection />
-
       <SectionBand id="docs" className="mpw-section--reversed">
         <div className="mpw-hero-grid" style={{ alignItems: 'center' }}>
           <div>
-            <span className="mpw-section-eyebrow">Documentation &amp; Book</span>
+            <span className="mpw-section-eyebrow">Docs &amp; Book</span>
             <h2 className="mpw-section-title">Well documented. Properly explained.</h2>
             <p className="mpw-section-lead">
               Every part of Modern Flash is documented in full: the Stage, MovieClips, ActionScript timelines, the &lt;flash-player&gt; Web Component, Docker and VM operations, and Government Standard conformance. If you want the complete architectural story and 25 years of hands-on experience in one place, pick up the Modern Flash book.
             </p>
             <div className="mpw-hero-actions" style={{ marginTop: '1.75rem' }}>
               <Button href="/docs" variant="primary">
-                <span>Read the Docs</span>
+                <span>Docs</span>
               </Button>
-              <Button href={BOOK_URL} variant="outline-dark">
-                <span>Get the Book (£25)</span>
+              <Button href={BOOK_URL} target="_blank" variant="outline-dark">
+                <span>Book</span>
               </Button>
             </div>
           </div>

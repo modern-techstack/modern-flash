@@ -262,3 +262,60 @@ export function isFighterAudioMuted(): boolean {
 export function unlockAudioContext(): void {
   getAudioContext();
 }
+
+/**
+ * Plays a punchy comic-book fighter explosion: sub-bass impact thump +
+ * filtered noise fireball roar, optionally panned to the impact X position.
+ */
+export function playExplosionSound(pan: number = 0): void {
+  const ctx = getAudioContext();
+  if (!ctx || !masterGain || isMuted) return;
+
+  const now = ctx.currentTime;
+  const duration = 0.85;
+
+  // 1. Sub-bass impact punch
+  const subOsc = ctx.createOscillator();
+  const subGain = ctx.createGain();
+  subOsc.type = 'sine';
+  subOsc.frequency.setValueAtTime(145, now);
+  subOsc.frequency.exponentialRampToValueAtTime(28, now + 0.42);
+  subGain.gain.setValueAtTime(0.9, now);
+  subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+  subOsc.connect(subGain);
+
+  // 2. Filtered noise fireball roar
+  const noiseBuffer = createNoiseBuffer(ctx, duration);
+  const noiseSource = ctx.createBufferSource();
+  noiseSource.buffer = noiseBuffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.Q.setValueAtTime(1.8, now);
+  filter.frequency.setValueAtTime(1800, now);
+  filter.frequency.exponentialRampToValueAtTime(110, now + duration);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.95, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.002, now + duration);
+
+  noiseSource.connect(filter);
+  filter.connect(noiseGain);
+
+  // Optional stereo panning
+  if (typeof ctx.createStereoPanner === 'function') {
+    const panner = ctx.createStereoPanner();
+    panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), now);
+    subGain.connect(panner);
+    noiseGain.connect(panner);
+    panner.connect(masterGain);
+  } else {
+    subGain.connect(masterGain);
+    noiseGain.connect(masterGain);
+  }
+
+  subOsc.start(now);
+  subOsc.stop(now + 0.5);
+  noiseSource.start(now);
+  noiseSource.stop(now + duration);
+}

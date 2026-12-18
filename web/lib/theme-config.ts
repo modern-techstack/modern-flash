@@ -33,6 +33,7 @@ export const siteConfig: ThemeSiteConfig = {
     ),
   ),
   navItems: [
+    { label: 'About', href: '/about' },
     { label: 'Examples', href: '/examples' },
     { label: 'Docs', href: '/docs' },
   ],

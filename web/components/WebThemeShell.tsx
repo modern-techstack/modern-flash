@@ -36,21 +36,19 @@ export function WebThemeShell({ children }: { children: ReactNode }) {
     };
   }, [isLocal]);
 
-  if (
+  const showShell = !(
     pathname?.startsWith('/studio') ||
     pathname?.startsWith('/budbuddies') ||
     pathname?.startsWith('/sharpies') ||
     pathname?.startsWith('/solvx')
-  ) {
-    return <>{children}</>;
-  }
+  );
 
   return (
     <>
       <Suspense fallback={null}>
         <NavigationCursor />
       </Suspense>
-      <ThemeShell config={config}>{children}</ThemeShell>
+      {showShell ? <ThemeShell config={config}>{children}</ThemeShell> : children}
     </>
   );
 }
