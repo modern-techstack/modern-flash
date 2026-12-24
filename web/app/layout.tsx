@@ -62,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en-GB"
+      data-scroll-behavior="smooth"
       className={`${ebGaramond.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
       <body>
