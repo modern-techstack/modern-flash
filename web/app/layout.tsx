@@ -35,8 +35,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://modern-flash.pro'),
   title: 'Modern Flash',
   description: 'Modern Flash web application.',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    title: 'Modern Flash',
+    statusBarStyle: 'black',
+  },
   icons: {
     icon: '/favicon.svg',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     title: 'Modern Flash',
@@ -55,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en-GB"
+      data-scroll-behavior="smooth"
       className={`${ebGaramond.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
       <body>
