@@ -254,7 +254,7 @@ export function RouteView({ route }: { route: RouteDoc }) {
             { label: 'Home', href: '/' },
             { label: route.title },
           ]}
-          badge="Published"
+          badge={swfSrc ? 'Examples' : 'Published'}
           title={route.title}
           excerpt={route.excerpt || undefined}
           featuredMedia={launchMedia}

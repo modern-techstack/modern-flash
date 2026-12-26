@@ -25,4 +25,5 @@ export * from './Sharpies';
 export * from './Solvx';
 export * from './MyEffect';
 export * from './FlashLoading';
+export * from './TechstackHero';
 

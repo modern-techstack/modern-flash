@@ -1,31 +1,24 @@
 import { useEffect, useRef, type CSSProperties, type FC } from 'react';
 import gsap from 'gsap';
-import { FLASH_RAYS } from '../StarFighter/constants';
+import { LightningBolt } from '../LightningBolt';
 import type { FlashLoadingProps } from './types';
-
-const BURST_ORIGIN = '256px 112px';
 
 export const FlashLoading: FC<FlashLoadingProps> = ({
   loop = true,
   autoPlay = true,
   speed = 1,
-  mode = 'dark',
-  theme,
-  color = '#FCFF20',
-  accentColor = '#FFFFFF',
-  statusText = 'Loading…',
+  color = 'var(--mpw-color-blueberry-1, #3858e9)',
+  accentColor = 'var(--mpw-color-deep-blueberry, #213fd4)',
+  statusText = 'Flash',
   onComplete,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<SVGSVGElement>(null);
+  const boltWrapRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
-  const resolvedMode = theme === 'light' || theme === 'dark' ? theme : mode;
-  const isDark = resolvedMode === 'dark';
-
   useEffect(() => {
-    const svg = logoRef.current;
-    if (!svg) return;
+    const boltWrap = boltWrapRef.current;
+    if (!boltWrap) return;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -36,10 +29,8 @@ export const FlashLoading: FC<FlashLoadingProps> = ({
     }
 
     const ctx = gsap.context(() => {
-      const rays = svg.querySelectorAll<SVGPathElement>('[data-flash-ray]');
       const tl = gsap.timeline({
         repeat: loop ? -1 : 0,
-        repeatDelay: 0.18,
         paused: !autoPlay,
         onComplete: () => {
           if (!loop) {
@@ -48,62 +39,18 @@ export const FlashLoading: FC<FlashLoadingProps> = ({
         },
       });
 
-      gsap.set(rays, {
-        transformOrigin: BURST_ORIGIN,
-        scale: 0.35,
-        opacity: 0.15,
-        fill: color,
-      });
-
-      tl.to(rays, {
-        scale: 1,
-        opacity: 1,
-        duration: 0.36,
-        stagger: {
-          each: 0.055,
-          from: 'start',
+      tl.fromTo(
+        boltWrap,
+        { scale: 0.94, opacity: 0.78 },
+        {
+          scale: 1.06,
+          opacity: 1,
+          duration: 0.55,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
         },
-        ease: 'back.out(2.1)',
-      })
-        .to(
-          rays,
-          {
-            fill: accentColor,
-            scale: 1.07,
-            duration: 0.16,
-            stagger: 0.025,
-            ease: 'power2.out',
-          },
-          '-=0.12'
-        )
-        .to(rays, {
-          fill: color,
-          scale: 1,
-          duration: 0.24,
-          stagger: 0.02,
-          ease: 'power2.inOut',
-        })
-        .to(
-          svg,
-          {
-            rotation: 6,
-            duration: 0.35,
-            ease: 'sine.inOut',
-            yoyo: true,
-            repeat: 1,
-          },
-          0.18
-        );
-
-      if (loop) {
-        tl.to(rays, {
-          scale: 0.35,
-          opacity: 0.15,
-          duration: 0.25,
-          stagger: 0.03,
-          ease: 'power2.in',
-        });
-      }
+      );
 
       tl.timeScale(speed);
       timelineRef.current = tl;
@@ -113,7 +60,18 @@ export const FlashLoading: FC<FlashLoadingProps> = ({
       timelineRef.current = null;
       ctx.revert();
     };
-  }, [loop, autoPlay, speed, color, accentColor, onComplete]);
+  }, [loop, autoPlay, speed, onComplete]);
+
+  useEffect(() => {
+    const tl = timelineRef.current;
+    if (!tl) return;
+    tl.timeScale(speed);
+    if (autoPlay) {
+      tl.play();
+    } else {
+      tl.pause();
+    }
+  }, [autoPlay, speed]);
 
   const stageStyle: CSSProperties = {
     position: 'relative',
@@ -125,41 +83,45 @@ export const FlashLoading: FC<FlashLoadingProps> = ({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 14,
-    background: isDark
-      ? 'radial-gradient(circle at 50% 45%, #1b2230 0%, #111318 72%)'
-      : 'radial-gradient(circle at 50% 45%, #ffffff 0%, #eef2f6 75%)',
-    color: isDark ? '#a1a1aa' : '#475569',
+    background: '#ffffff',
+    color: 'var(--mpw-color-blueberry-1, #3858e9)',
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
     userSelect: 'none',
   };
 
   return (
-    <div ref={stageRef} data-movieclip="flash-loading" style={stageStyle}>
-      <svg
-        ref={logoRef}
-        viewBox="155 25 205 175"
-        width="104"
-        height="88"
-        style={{ overflow: 'visible', display: 'block' }}
-        role="img"
-        aria-label="Flash loading animation"
+    <div ref={stageRef} style={stageStyle} role="status" aria-live="polite">
+      <div
+        ref={boltWrapRef}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
       >
-        {FLASH_RAYS.map((d, index) => (
-          <path key={index} data-flash-ray={index} d={d} fill={color} fillRule="nonzero" />
-        ))}
-      </svg>
-      {statusText && (
+        <LightningBolt
+          width="52px"
+          height="96px"
+          fillColor={color}
+          strokeColor={accentColor}
+          frontColor="var(--mpw-color-blueberry-3, #c7d1ff)"
+          backColor="rgba(56, 88, 233, 0.18)"
+          aria-hidden="true"
+        />
+      </div>
+      {statusText ? (
         <span
           style={{
             fontSize: 12,
-            letterSpacing: '0.06em',
+            fontWeight: 600,
+            letterSpacing: '0.08em',
             textTransform: 'uppercase',
-            opacity: 0.85,
+            color,
           }}
         >
           {statusText}
         </span>
-      )}
+      ) : null}
     </div>
   );
 };

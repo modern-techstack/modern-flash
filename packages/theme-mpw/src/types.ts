@@ -28,6 +28,14 @@ export interface ThemeSiteConfig {
     href: string;
   };
   searchHref?: string;
+  share?:
+    | boolean
+    | {
+        title?: string;
+        description?: string;
+        image?: string;
+        theme?: 'default' | 'budbuddies' | 'light' | 'solvx';
+      };
   footerColumns: FooterColumn[];
   footerTagline?: string;
   conformanceHref?: string;

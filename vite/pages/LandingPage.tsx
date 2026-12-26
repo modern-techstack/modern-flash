@@ -30,7 +30,14 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
   })();
 
   const isWhiteStudioBg =
-    activeMovie === 'my-effect' || activeMovie === 'myeffect' || activeMovie === 'MyEffect';
+    activeMovie === 'my-effect' ||
+    activeMovie === 'myeffect' ||
+    activeMovie === 'MyEffect' ||
+    activeMovie === 'flash-loading' ||
+    activeMovie === 'FlashLoading';
+
+  const isPrimaryStudioBg =
+    activeMovie === 'techstack-hero' || activeMovie === 'TechstackHero';
 
   // Mark host document theme for MovieClip auto-detection
   useEffect(() => {
@@ -80,7 +87,11 @@ export function LandingPage({ onNavigate, movie: propMovie }: LandingPageProps) 
         width: '100vw',
         height: '100vh',
         overflow: 'hidden',
-        backgroundColor: isWhiteStudioBg ? '#ffffff' : '#000000',
+        backgroundColor: isWhiteStudioBg
+          ? '#ffffff'
+          : isPrimaryStudioBg
+            ? 'var(--mpw-color-blueberry-1, #3858e9)'
+            : '#000000',
         color: isWhiteStudioBg ? '#0f172a' : '#f8fafc',
         boxSizing: 'border-box',
         userSelect: 'none',

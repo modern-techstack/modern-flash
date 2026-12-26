@@ -32,6 +32,8 @@ export { CtaBand } from './components/CtaBand';
 export { FeaturePillars } from './components/FeaturePillars';
 export { Hero } from './components/Hero';
 export { SectionBand } from './components/SectionBand';
+export { ShareButton, ShareIcon, type ShareButtonProps } from './components/ShareButton';
+export { ShareDialog, type ShareDialogProps, type ShareDialogTheme } from './components/ShareDialog';
 export { SiteFooter } from './components/SiteFooter';
 export { SiteHeader } from './components/SiteHeader';
 export { ThemeShell } from './components/ThemeShell';

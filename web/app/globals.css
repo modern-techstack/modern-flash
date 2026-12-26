@@ -74,11 +74,13 @@ body,
   background-color: var(--mpw-color-deep-blueberry);
 }
 
-.mpw-site-header .mpw-nav-search {
+.mpw-site-header .mpw-nav-search,
+.mpw-site-header .mpw-nav-share {
   color: var(--mpw-color-white);
 }
 
-.mpw-site-header .mpw-nav-search:hover {
+.mpw-site-header .mpw-nav-search:hover,
+.mpw-site-header .mpw-nav-share:hover {
   color: var(--mpw-color-white);
   background-color: var(--mpw-color-deep-blueberry);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { appleTheme, Button as AppleButton } from '../../themes/apple';
 import { PokerDiceLogo } from './PokerDiceLogo';
@@ -43,9 +43,7 @@ export function GameSplash({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const playButtonRef = useRef<HTMLButtonElement | null>(null);
-  const exitLinkRef = useRef<HTMLAnchorElement | null>(null);
   const isExitingRef = useRef(false);
-  const [focusTarget, setFocusTarget] = useState<'start' | 'exit'>('start');
 
   // Lightweight entrance on mount
   useEffect(() => {
@@ -91,15 +89,11 @@ export function GameSplash({
     };
   }, []);
 
-  // Sync top HomeBtn focus highlight and DOM focus between Play and Exit
+  // Sync top HomeBtn focus highlight and DOM focus to Play
   useEffect(() => {
     onHomeFocusChange?.(false);
-    if (focusTarget === 'exit') {
-      exitLinkRef.current?.focus({ preventScroll: true });
-    } else {
-      playButtonRef.current?.focus({ preventScroll: true });
-    }
-  }, [focusTarget, onHomeFocusChange]);
+    playButtonRef.current?.focus({ preventScroll: true });
+  }, [onHomeFocusChange]);
 
   const handleFlipOut = (callback: () => void, _direction: 'back' | 'forward' = 'back') => {
     if (isExitingRef.current) {
@@ -122,40 +116,14 @@ export function GameSplash({
     });
   };
 
-  const triggerExitToRoot = () => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      window.location.assign('/');
-      return;
-    }
-    handleFlipOut(() => {
-      window.location.assign('/');
-    }, 'back');
-  };
-
   // Keyboard navigation while splash screen is active
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       switch (event.key) {
-        case 'ArrowLeft':
-        case 'ArrowUp':
-        case 'ArrowRight':
-        case 'ArrowDown': {
-          event.preventDefault();
-          setFocusTarget((prev) => (prev === 'start' ? 'exit' : 'start'));
-          break;
-        }
         case 'Enter':
         case ' ': {
           event.preventDefault();
-          if (focusTarget === 'start') {
-            handleFlipOut(() => onStart?.(), 'forward');
-          } else if (focusTarget === 'exit') {
-            triggerExitToRoot();
-          }
+          handleFlipOut(() => onStart?.(), 'forward');
           break;
         }
         case 'Escape':
@@ -175,7 +143,7 @@ export function GameSplash({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [focusTarget, onBack, onExit, onStart]);
+  }, [onBack, onExit, onStart]);
 
   return (
     <div
@@ -337,7 +305,7 @@ export function GameSplash({
             </div>
           </div>
 
-          {/* Action Row: Exit & Play Buttons */}
+          {/* Action Row: Play Button */}
           <div
             style={{
               flexShrink: 0,
@@ -345,61 +313,20 @@ export function GameSplash({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '12px',
               paddingTop: '6px',
             }}
           >
-            <a
-              ref={exitLinkRef}
-              href="/"
-              target="_self"
-              onClick={(e) => {
-                e.preventDefault();
-                triggerExitToRoot();
-              }}
-              onMouseEnter={() => setFocusTarget('exit')}
-              onFocus={() => setFocusTarget('exit')}
-              style={{
-                flex: 1,
-                minWidth: 0,
-                maxWidth: '128px',
-                minHeight: '44px',
-                padding: '8px 20px',
-                borderRadius: '9999px',
-                border: '1.5px solid rgba(255, 255, 255, 0.22)',
-                backgroundColor: '#1E293B',
-                color: '#FFFFFF',
-                fontWeight: 800,
-                fontSize: '14px',
-                letterSpacing: '0.02em',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxSizing: 'border-box',
-                cursor: 'pointer',
-                outline: focusTarget === 'exit' ? '2px solid #FFFFFF' : 'none',
-                outlineOffset: '3px',
-                boxShadow:
-                  focusTarget === 'exit'
-                    ? '0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.45)'
-                    : '0 3px 12px rgba(0, 0, 0, 0.35)',
-              }}
-            >
-              Exit
-            </a>
             <AppleButton
               ref={playButtonRef}
               variant="primary"
               size="md"
-              selected={focusTarget === 'start'}
+              selected
               label={isResume ? 'Resume' : 'Play'}
-              onMouseEnter={() => setFocusTarget('start')}
               onClick={() => handleFlipOut(() => onStart?.(), 'forward')}
               style={{
                 flex: 1,
                 minWidth: 0,
-                maxWidth: '128px',
+                maxWidth: '160px',
                 minHeight: '44px',
                 padding: '8px 20px',
                 fontWeight: 800,
@@ -407,12 +334,9 @@ export function GameSplash({
                 letterSpacing: '0.02em',
                 background: 'linear-gradient(180deg, #fdfd5e 0%, #FCFF20 100%)',
                 color: '#000000',
-                outline: focusTarget === 'start' ? '2px solid #FFFFFF' : 'none',
+                outline: '2px solid #FFFFFF',
                 outlineOffset: '3px',
-                boxShadow:
-                  focusTarget === 'start'
-                    ? '0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(252, 255, 32, 0.45)'
-                    : '0 3px 12px rgba(252, 255, 32, 0.35)',
+                boxShadow: '0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(252, 255, 32, 0.45)',
               }}
             />
           </div>
