@@ -24,8 +24,11 @@ export default async function ExamplesPage() {
     publishedRoutes = [];
   }
 
+  const pokerDiceRoute = publishedRoutes.find((route) => route.slug === 'poker-dice');
+
   const routesToRender = publishedRoutes.filter(
     (route) =>
+      route.slug !== 'poker-dice' &&
       route.slug !== 'starfighter' &&
       route.slug !== 'sharpies' &&
       route.slug !== 'solvx' &&
@@ -39,6 +42,20 @@ export default async function ExamplesPage() {
       eyebrow="Examples"
     >
       <CardGrid columns={3}>
+        {pokerDiceRoute && (() => {
+          const cardImageSrc = resolveRouteFeaturedImage(pokerDiceRoute, 'dark');
+          return (
+            <Card
+              key={pokerDiceRoute.id}
+              title={pokerDiceRoute.title}
+              href={`/${pokerDiceRoute.slug}`}
+              excerpt={pokerDiceRoute.excerpt || undefined}
+              badge={pokerDiceRoute.category || undefined}
+              imageSrc={isRenderableImageSrc(cardImageSrc) ? cardImageSrc : '/modern-flash-og.png'}
+              imageAlt={pokerDiceRoute.featuredImageAlt || pokerDiceRoute.title}
+            />
+          );
+        })()}
         <Card
           key="my-effect"
           title="MyEffect"
@@ -47,15 +64,6 @@ export default async function ExamplesPage() {
           badge="MovieClip"
           imageSrc="/my-effect-og.png"
           imageAlt="MyEffect Text Effect Studio"
-        />
-        <Card
-          key="starfighter"
-          title="Starfighter"
-          href="/starfighter"
-          excerpt="First-person Earth Invasion HUD with incoming comic-inked enemy craft and starburst explosions."
-          badge="MovieClip"
-          imageSrc="/starfighter-og.png"
-          imageAlt="Starfighter Earth Invasion"
         />
         <Card
           key="solvx"
@@ -84,11 +92,20 @@ export default async function ExamplesPage() {
               href={`/${route.slug}`}
               excerpt={route.excerpt || undefined}
               badge={route.category || undefined}
-              imageSrc={isRenderableImageSrc(cardImageSrc) ? cardImageSrc : undefined}
+              imageSrc={isRenderableImageSrc(cardImageSrc) ? cardImageSrc : '/modern-flash-og.png'}
               imageAlt={route.featuredImageAlt || route.title}
             />
           );
         })}
+        <Card
+          key="starfighter"
+          title="Starfighter"
+          href="/starfighter"
+          excerpt="First-person Earth Invasion HUD with incoming comic-inked enemy craft and starburst explosions."
+          badge="Game"
+          imageSrc="/starfighter-og.png"
+          imageAlt="Starfighter Earth Invasion"
+        />
       </CardGrid>
     </SectionBand>
   );

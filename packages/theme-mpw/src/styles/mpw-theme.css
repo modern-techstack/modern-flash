@@ -199,18 +199,25 @@ a:focus-visible {
   background-color: var(--mpw-color-light-grey-2);
 }
 
-.mpw-nav-search {
+.mpw-nav-search,
+.mpw-nav-share {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: var(--mpw-color-charcoal-2);
   text-decoration: none;
   border-radius: var(--mpw-radius);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.mpw-nav-search:hover {
+.mpw-nav-search:hover,
+.mpw-nav-share:hover {
   color: var(--mpw-color-blueberry-1);
   background-color: var(--mpw-color-light-grey-2);
 }

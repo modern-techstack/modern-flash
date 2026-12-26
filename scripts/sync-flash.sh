@@ -201,7 +201,19 @@ else
   exit 1
 fi
 
-# 4. Publish standalone Flash Player runtime and compiled .swf.js movies to Goldlabel app(s)
+# 4. Publish standalone Flash Player runtime and compiled .swf.js movies to Modern Techstack web app
+TECHSTACK_PUBLIC="${TRILOGY_ROOT}/modern-techstack/web/public"
+if [ -d "${TECHSTACK_PUBLIC}" ]; then
+  TECHSTACK_FLASH_DIR="${TECHSTACK_PUBLIC}/flash"
+  mkdir -p "${TECHSTACK_FLASH_DIR}/movies"
+  cp "${FLASH_DIR}/dist/flash-player.js" "${TECHSTACK_FLASH_DIR}/flash-player.js"
+  cp "${FLASH_DIR}/dist/flash-player.min.js" "${TECHSTACK_FLASH_DIR}/flash-player.min.js"
+  verify_sha256 "${FLASH_DIR}/dist/flash-player.min.js" "${TECHSTACK_FLASH_DIR}/flash-player.min.js" "modern-techstack/web/public/flash/flash-player.min.js"
+  publish_movies_to_dir "${TECHSTACK_FLASH_DIR}/movies" "modern-techstack/web/public/flash"
+  write_flash_manifest "${TECHSTACK_FLASH_DIR}" "modern-techstack/web/public/flash"
+fi
+
+# 5. Publish standalone Flash Player runtime and compiled .swf.js movies to Goldlabel app(s)
 GITHUB_ROOT="$(cd "${TRILOGY_ROOT}/.." && pwd)"
 publish_goldlabel_target() {
   local app_public="$1"

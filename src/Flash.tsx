@@ -58,6 +58,9 @@ const ThreeDDice = lazy(() =>
 const InfoDice = lazy(() =>
   import('./MovieClips/InfoDice/InfoDice').then((m) => ({ default: m.InfoDice }))
 );
+const TechstackHero = lazy(() =>
+  import('./MovieClips/TechstackHero').then((m) => ({ default: m.TechstackHero }))
+);
 const BudBuddies = lazy(() =>
   import('./MovieClips/BudBuddies/BudBuddies').then((m) => ({ default: m.BudBuddies }))
 );
@@ -384,6 +387,16 @@ export const Flash = forwardRef<FlashHandle, FlashProps>(function Flash(
       case 'Govmint':
         return (
           <Govmint
+            loop={loop}
+            autoPlay={autoPlay}
+            speed={speed}
+            onComplete={onComplete}
+          />
+        );
+      case 'techstack-hero':
+      case 'TechstackHero':
+        return (
+          <TechstackHero
             loop={loop}
             autoPlay={autoPlay}
             speed={speed}

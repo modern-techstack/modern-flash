@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ThemeSiteConfig } from '../types';
 import { BrandMark } from './BrandMark';
+import { ShareButton } from './ShareButton';
 
 export function SiteHeader({ config }: { config: ThemeSiteConfig }) {
   const pathname = usePathname();
@@ -90,6 +91,15 @@ export function SiteHeader({ config }: { config: ThemeSiteConfig }) {
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
             </Link>
+          )}
+
+          {config.share !== false && (
+            <ShareButton
+              title={typeof config.share === 'object' ? config.share.title : undefined}
+              description={typeof config.share === 'object' ? config.share.description : undefined}
+              image={typeof config.share === 'object' ? config.share.image : undefined}
+              dialogTheme={typeof config.share === 'object' ? config.share.theme : 'light'}
+            />
           )}
 
           {config.cta && (
